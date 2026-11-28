@@ -1,0 +1,112 @@
+tipo,kcal_100g,proteina_100g,grasa_100g,hidratos_100g,fibra_100g,azucares_100g,sal_100g,verificacion
+pechuga de pollo,110,23.0,1.5,0.0,0.0,0.0,0.15,"contrastado (etiqueta Mercadona, 1 producto)"
+pechuga de pavo,105,23.5,1.0,0.0,0.0,0.0,0.15,pendiente de contrastar
+contramuslo de pollo sin piel,129,19.0,5.9,0.0,0.0,0.0,0.15,contrastado (etiqueta Mercadona)
+"hígados, corazones y mollejas",108,18.0,3.8,0.7,0.0,0.0,0.2,"contrastado y ajustado (etiqueta Mercadona, hígados y corazones de pollo)"
+"pollo con piel (entero, cuartos, alas)",167,17.4,10.8,0.0,0.0,0.0,0.15,contrastado (BEDCA)
+pato (magret),200,19.0,13.0,0.0,0.0,0.0,0.15,pendiente de contrastar
+foie gras fresco,460,11.0,44.0,4.0,0.0,0.0,0.5,pendiente de contrastar
+codorniz,150,22.0,6.0,0.0,0.0,0.0,0.15,pendiente de contrastar
+cabeza de lomo de cerdo,211,19.0,15.0,0.0,0.0,0.0,0.15,"contrastado (etiqueta Mercadona, 1 producto)"
+lomo de cerdo,152,18.0,8.9,0.0,0.0,0.0,0.15,"contrastado (etiqueta Mercadona, filetes de lomo familiar)"
+solomillo de cerdo,120,21.0,4.0,0.0,0.0,0.0,0.15,pendiente de contrastar
+costilla de cerdo,250,17.0,20.0,0.0,0.0,0.0,0.15,pendiente de contrastar
+panceta,330,14.0,30.0,0.0,0.0,0.0,0.15,pendiente de contrastar
+carrillada,210,18.0,15.0,0.0,0.0,0.0,0.15,pendiente de contrastar
+"cerdo ibérico (presa, pluma, secreto)",150,20.4,7.3,0.0,0.0,0.0,0.15,"contrastado y ajustado (BEDCA, presa)"
+lagarto de cerdo,150,21.0,7.0,0.0,0.0,0.0,0.15,pendiente de contrastar
+cerdo a tacos,180,19.0,11.0,0.0,0.0,0.0,0.15,pendiente de contrastar
+entrecot de vacuno,210,20.0,14.0,0.0,0.0,0.0,0.15,pendiente de contrastar
+solomillo de vacuno,140,21.0,6.0,0.0,0.0,0.0,0.15,pendiente de contrastar
+carne magra de vacuno,108,20.0,2.0,2.2,0.0,0.0,0.15,"contrastado y ajustado (etiqueta Mercadona, carpaccio de vacuno)"
+conejo,135,21.0,5.5,0.0,0.0,0.0,0.15,pendiente de contrastar
+cochinillo,250,17.0,20.0,0.0,0.0,0.0,0.15,pendiente de contrastar
+"cordero (chuletas, paletilla, pierna)",230,19.8,17.0,0.0,0.0,0.0,0.15,"contrastado (BEDCA, chuleta de palo)"
+yema de gallina,320,16.0,27.0,0.5,0.0,0.0,0.05,pendiente de contrastar
+salmón,210,20.0,14.5,0.0,0.0,0.0,0.15,"contrastado y ajustado (etiqueta Mercadona, 1 producto)"
+salmón ahumado,180,21.0,11.0,0.0,0.0,0.0,3.5,pendiente de contrastar
+trucha,120,20.0,4.5,0.0,0.0,0.0,0.15,pendiente de contrastar
+sardina,160,19.0,9.0,0.0,0.0,0.0,0.15,pendiente de contrastar
+boquerón,130,20.0,5.0,0.0,0.0,0.0,0.2,pendiente de contrastar
+atún (aleta amarilla),91,20.0,1.0,0.0,0.0,0.0,0.15,"contrastado y ajustado (etiqueta Mercadona, congelado)"
+emperador,120,20.0,4.5,0.0,0.0,0.0,0.15,pendiente de contrastar
+anguila,280,15.0,25.0,0.0,0.0,0.0,0.15,pendiente de contrastar
+dorada,120,19.0,4.5,0.0,0.0,0.0,0.2,pendiente de contrastar
+lubina,125,19.0,5.0,0.0,0.0,0.0,0.2,pendiente de contrastar
+merluza y pescadilla,85,16.0,2.0,0.0,0.0,0.0,0.2,"contrastado y ajustado (etiqueta Mercadona, 1 producto)"
+bacalao fresco o congelado,63,15.8,0.5,0.5,0.0,0.0,0.2,"contrastado y ajustado (BEDCA, con agua añadida)"
+rodaballo y lenguado,121,20.0,4.6,0.0,0.0,0.0,0.2,"contrastado y ajustado (etiqueta Mercadona, rodaballo)"
+"gallineta, corvina y rape",81,16.0,1.8,0.5,0.0,0.0,0.2,"contrastado y ajustado (etiqueta Mercadona, gallineta)"
+calamar y chipirón,65,12.5,1.5,0.0,0.0,0.0,0.3,"contrastado y ajustado (etiqueta Mercadona, 1 producto)"
+sepia,59,13.0,0.8,0.0,0.0,0.0,0.3,"contrastado y ajustado (etiqueta Mercadona, con agua añadida)"
+pulpo crudo,82,15.0,1.0,2.0,0.0,0.0,0.3,pendiente de contrastar
+pulpo cocido,140,28.0,2.0,0.0,0.0,0.0,0.5,pendiente de contrastar
+"langostino, gamba y gambón",70,15.5,0.8,0.0,0.0,0.0,0.5,"contrastado y ajustado (etiqueta Mercadona, 1 producto)"
+bogavante y buey de mar,95,19.0,1.5,0.0,0.0,0.0,0.5,pendiente de contrastar
+mejillón y berberecho,55,9.0,1.0,4.0,0.0,0.0,0.5,"contrastado (etiqueta Mercadona, mejillón vivo)"
+ostra,65,8.0,2.0,4.0,0.0,0.0,0.5,pendiente de contrastar
+caracoles,80,14.0,1.5,2.0,0.0,0.0,0.2,pendiente de contrastar
+plátano,90,1.1,0.3,21.0,2.6,17.0,0.0,contrastado (BEDCA)
+plátano macho,120,1.3,0.4,31.0,2.3,15.0,0.0,pendiente de contrastar
+uva,70,0.7,0.2,17.0,0.9,16.0,0.0,pendiente de contrastar
+manzana,55,0.3,0.2,12.5,2.0,10.5,0.0,contrastado (BEDCA)
+pera,44,0.4,0.1,10.6,3.0,9.8,0.0,contrastado (BEDCA)
+melón,35,0.8,0.2,7.5,0.9,7.5,0.03,pendiente de contrastar
+limón,30,1.0,0.3,6.5,2.0,2.5,0.0,pendiente de contrastar
+lima,30,0.7,0.2,10.0,2.8,1.7,0.0,pendiente de contrastar
+mandarina,45,0.7,0.2,10.0,1.7,9.5,0.0,pendiente de contrastar
+naranja,45,0.9,0.2,10.0,2.2,9.0,0.0,pendiente de contrastar
+pomelo,35,0.7,0.1,8.0,1.5,7.0,0.0,pendiente de contrastar
+kiwi,55,1.1,0.5,11.0,3.0,9.0,0.0,pendiente de contrastar
+aguacate,136,1.5,12.0,0.4,6.7,0.7,0.02,contrastado y ajustado (BEDCA)
+piña,50,0.5,0.1,11.0,1.4,10.0,0.0,pendiente de contrastar
+mango,60,0.8,0.4,14.0,1.6,13.7,0.0,pendiente de contrastar
+papaya,40,0.5,0.3,9.8,1.7,5.9,0.0,pendiente de contrastar
+cereza,63,1.1,0.2,16.0,2.1,12.8,0.0,pendiente de contrastar
+frambuesa,50,1.2,0.6,5.5,6.5,4.4,0.0,pendiente de contrastar
+mora,45,1.4,0.5,5.0,5.0,4.9,0.0,pendiente de contrastar
+arándano,55,0.7,0.3,12.0,2.4,10.0,0.0,pendiente de contrastar
+granada,80,1.0,1.2,17.0,4.0,14.0,0.0,pendiente de contrastar
+caqui,67,0.6,0.2,15.3,3.6,12.5,0.0,contrastado (BEDCA)
+lechuga iceberg,14,0.9,0.1,2.1,1.2,1.8,0.03,pendiente de contrastar
+"lechuga romana, roble y cogollos",16,1.13,0.6,1.4,1.5,1.2,0.02,"contrastado y ajustado (BEDCA, lechuga)"
+canónigos y rúcula,21,1.8,0.5,1.6,1.5,1.0,0.05,"contrastado y ajustado (etiqueta Mercadona, canónigos)"
+endibias y escarola,17,1.1,0.2,3.4,3.0,0.8,0.03,pendiente de contrastar
+espinacas,23,2.9,0.4,3.6,2.2,0.4,0.2,pendiente de contrastar
+ensalada mezcla,17,0.9,0.5,2.0,1.5,1.2,0.05,contrastado y ajustado (etiqueta Mercadona)
+patata,70,1.7,0.1,15.7,2.2,0.8,0.01,"contrastado y ajustado (etiqueta Mercadona, 1 producto)"
+batata,86,1.6,0.1,20.0,3.0,4.2,0.05,pendiente de contrastar
+yuca,160,1.4,0.3,38.0,1.8,1.7,0.03,pendiente de contrastar
+cebolla,23,1.1,0.1,5.3,1.7,4.2,0.01,contrastado y ajustado (BEDCA)
+ajo,130,6.0,0.5,28.0,2.1,1.0,0.03,pendiente de contrastar
+tomate,20,0.9,0.2,3.9,1.2,2.6,0.01,contrastado (BEDCA)
+zanahoria,41,0.9,0.2,9.6,2.8,4.7,0.2,pendiente de contrastar
+pepino,15,0.7,0.1,3.6,0.5,1.7,0.0,pendiente de contrastar
+pimiento rojo,31,1.0,0.3,6.0,2.1,4.2,0.01,pendiente de contrastar
+pimiento verde,20,0.9,0.2,4.6,1.7,2.4,0.01,pendiente de contrastar
+calabacín,17,1.2,0.3,3.1,1.0,2.5,0.0,pendiente de contrastar
+coliflor,25,1.9,0.3,5.0,2.0,1.9,0.03,pendiente de contrastar
+col y repollo,24,1.2,0.2,3.7,2.8,3.0,0.02,"contrastado y ajustado (BEDCA, repollo)"
+champiñones y setas,20,2.6,0.57,1.0,1.3,1.7,0.01,contrastado y ajustado (etiqueta Mercadona)
+jengibre,80,1.8,0.8,18.0,2.0,1.7,0.02,pendiente de contrastar
+hierbas frescas,23,2.1,0.5,3.7,3.0,0.5,0.1,"contrastado y ajustado (BEDCA, cilantro)"
+brócoli,34,2.8,0.4,6.6,2.6,1.7,0.05,"contrastado en proteína (etiqueta Mercadona, 1 producto)"
+berenjena,25,1.0,0.2,5.9,3.0,3.5,0.0,pendiente de contrastar
+judía verde,29,1.9,0.1,4.2,2.7,3.3,0.0,contrastado (BEDCA)
+acelgas,19,1.8,0.2,3.7,1.6,1.1,0.2,pendiente de contrastar
+puerro,31,1.5,0.3,7.0,1.8,3.9,0.0,pendiente de contrastar
+alcachofa,44,2.3,0.1,7.5,5.4,1.0,0.1,contrastado y ajustado (BEDCA)
+calabaza,32,1.2,0.5,5.6,0.5,2.8,0.0,contrastado y ajustado (BEDCA)
+apio,16,0.7,0.2,3.0,1.6,1.8,0.2,pendiente de contrastar
+espárragos,20,2.2,0.1,3.9,2.1,1.9,0.0,pendiente de contrastar
+rabanitos,16,0.7,0.1,3.4,1.6,1.9,0.0,pendiente de contrastar
+remolacha cocida,44,1.7,0.2,10.0,2.0,8.0,0.1,pendiente de contrastar
+maíz dulce,86,3.3,1.4,19.0,2.0,3.2,0.0,pendiente de contrastar
+habas,70,5.5,0.6,10.0,5.0,1.0,0.0,pendiente de contrastar
+migas de coliflor,25,2.0,0.3,4.0,2.0,2.0,0.03,pendiente de contrastar
+frutos rojos congelados,45,0.8,0.3,9.0,3.0,7.0,0.0,pendiente de contrastar
+fresas,33,0.7,0.3,7.7,2.0,4.9,0.0,pendiente de contrastar
+leche entera,65,3.2,3.6,4.7,0.0,4.7,0.1,contrastado (etiqueta Mercadona)
+leche semidesnatada,47,3.2,1.6,4.7,0.0,4.7,0.1,pendiente de contrastar
+leche desnatada,34,3.3,0.2,4.8,0.0,4.8,0.1,pendiente de contrastar
+bebida de soja,33,3.3,1.8,0.5,0.5,0.2,0.08,contrastado (etiqueta Mercadona)
