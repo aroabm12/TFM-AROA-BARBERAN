@@ -1,4 +1,6 @@
-# Entrega 5 - Producto mínimo viable (MVP)
+# 05 · Producto mínimo viable (MVP)
+
+**Compra a tu medida** · TFM · Aroa Barberán Martín
 
 ## 1. Qué es el MVP
 
@@ -20,7 +22,27 @@ Además:
 - **Ficha de producto:** muestra de dónde sale cada dato nutricional y, en los productos estimados, el rango del modelo.
 - **Imprimir** la lista y uso en **móvil**.
 
-## 3. Datos
+## 3. Capturas
+
+**Pantalla de bienvenida**
+
+![Bienvenida](img/mvp_1_bienvenida.png)
+
+**Paso 2: la meta cambia según el objetivo** (aquí, alta proteína)
+
+![Meta](img/mvp_2_meta.png)
+
+**Paso 4: exclusiones**, con el aviso sobre la información disponible
+
+![Exclusiones](img/mvp_3_exclusiones.png)
+
+**Tu compra** (alta proteína, vegetariano, sin lactosa). Los productos con la proteína calculada llevan la etiqueta "Proteína estimada".
+
+![Compra](img/mvp_4_compra_proteina.png)
+
+![Final de la compra](img/mvp_5_compra_final.png)
+
+## 4. Datos
 
 El archivo `data/app/productos_mvp.csv` tiene **1.843 productos**:
 
@@ -38,7 +60,7 @@ Cada producto indica su origen (`fuente_nutricional`) y la aplicación lo muestr
 - No tienen información de ingredientes, así que **nunca se ofrecen a quien declara una alergia**.
 - En la ficha aparece naranja y se indica que es "una estimación de un modelo de Machine Learning" con su rango.
 
-## 4. Algoritmo (sin IA generativa)
+## 5. Algoritmo (sin IA generativa)
 
 1. **Filtrar.** Se descartan los productos que no cumplen la dieta, los que contienen (o pueden contener trazas de) un alérgeno declarado, los que coinciden con un alimento que no gusta y los que no tienen datos suficientes. Si la persona declara alergias, solo se ofrecen productos con información de ingredientes.
 2. **Puntuar.** Cada producto recibe una puntuación según el objetivo, combinando rangos percentiles de proteína, calorías, grasa, azúcar, precio y proteína por euro, con pesos distintos para cada objetivo.
@@ -47,7 +69,7 @@ Cada producto indica su origen (`fuente_nutricional`) y la aplicación lo muestr
 5. **Ajustar a la meta.** Se suben o bajan raciones de forma iterativa hasta acercarse a las calorías objetivo (y, en los objetivos de proteína, a la proteína). Si los productos ligeros no llegan, se prueba con otros más energéticos. Se añade aceite de oliva para cocinar.
 6. **Resumen.** Se calcula el total, el precio y los avisos que correspondan.
 
-## 5. Pruebas
+## 6. Pruebas
 
 El script `tests/pruebas_app.py` lanza **64 combinaciones** de respuestas y comprueba cinco reglas. El detalle se guarda en `resultados/pruebas_app.csv`.
 
@@ -68,7 +90,7 @@ Combinaciones probadas:
 
 Las pruebas detectaron dos fallos que corregí: una compra vegana o vegetariana en déficit que se pasaba de calorías, y compras de alta proteína vegana o vegetariana que se quedaban en el 92–94 % de la meta.
 
-## 6. Limitaciones
+## 7. Limitaciones
 
 - **No es consejo médico ni dietético.** La aplicación avisa: "Filtramos según la información disponible. Si tienes una alergia grave, revisa siempre la etiqueta del producto". Los datos de alérgenos vienen de Open Food Facts y pueden estar incompletos o desactualizados.
 - **Proteína estimada.** En los productos del modelo el valor es una estimación con rango, no una medición. En los valores de referencia no hay rango numérico.
@@ -78,7 +100,7 @@ Las pruebas detectaron dos fallos que corregí: una compra vegana o vegetariana 
 - **Solo Mercadona** y solo una persona por compra.
 - **Los datos de productos** están en el repositorio porque la aplicación los necesita para funcionar. Son datos de uso académico.
 
-## 7. Siguientes pasos
+## 8. Siguientes pasos
 
 - Compra para dos personas con perfiles distintos.
 - Cambiar un producto por otro equivalente.
@@ -86,7 +108,7 @@ Las pruebas detectaron dos fallos que corregí: una compra vegana o vegetariana 
 - Más variedad dentro de cada categoría.
 - Publicar la aplicación en un enlace para probarla sin instalar nada.
 
-## 8. Cómo ejecutarlo
+## 9. Cómo ejecutarlo
 
 Las instrucciones están en el `README.md`. En resumen:
 
