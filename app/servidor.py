@@ -89,7 +89,7 @@ def cargar():
     p["info_ingredientes"] = p["info_ingredientes"].astype(str).str.lower().isin(["true", "si", "sí", "1", "1.0"])
     p["buscable"] = (p["nombre"].map(sin_tildes) + " " + p["categoria"].map(sin_tildes))
     # ingredientes de aliño: no se proponen como alimento base de la compra
-    aliños = (r"\b(limon|limones|lima|limas|ajo|ajos|jengibre|guindilla|guindillas|perejil|albahaca|"
+    aliños = (r"\b(?:limon|limones|lima|limas|ajo|ajos|jengibre|guindilla|guindillas|perejil|albahaca|"
               r"cilantro|hierbabuena|menta|laurel|romero|tomillo|oregano|cebollino)\b")
     p = p[~p["nombre"].map(sin_tildes).str.lower().str.contains(aliños, regex=True)]
     return p.reset_index(drop=True)
@@ -241,12 +241,14 @@ def construir(datos):
 
     ejecutar()
     paso = max(1, dias // 2)
+
+    def bajar():
+        for g, minimo in (("base", 1), ("extra", 0), ("lacteo", 1), ("fruta", 1)):
+            while total_de("kcal_racion") / dias > meta_kcal * 1.04 and plan[g] > minimo * dias:
+                plan[g] = max(minimo * dias, plan[g] - 1)
+                ejecutar()
+
     if meta_kcal:  # ajustar calorías a la meta
-        def bajar():
-            for g, minimo in (("base", 1), ("extra", 0), ("lacteo", 1), ("fruta", 1)):
-                while total_de("kcal_racion") / dias > meta_kcal * 1.04 and plan[g] > minimo * dias:
-                    plan[g] = max(minimo * dias, plan[g] - 1)
-                    ejecutar()
         bajar()
         def subir():
             for g, tope in (("base", 4), ("lacteo", 3), ("fruta", 3), ("extra", 2), ("verdura", 3),
@@ -263,10 +265,12 @@ def construir(datos):
             subir()
             bajar()
     # si falta proteína se suben primero las raciones de proteína y luego las de lácteos
-    for g, tope in (("proteina", 4.0), ("lacteo", 3.0)):
+    for g, tope in (("proteina", 4.0), ("lacteo", 3.0), ("proteina", 6.0), ("lacteo", 4.0)):
         while total_de("prot_racion") < meta_prot * dias * 0.98 and plan[g] < tope * dias and cache_cats[g]:
             plan[g] += paso
             ejecutar()
+    if meta_kcal:  # la proteína añadida puede haber subido las calorías
+        bajar()
 
     nombres = {"proteina": "proteínas", "lacteo": "lácteos", "base": "cereales y pan",
                "verdura": "verdura", "fruta": "fruta"}

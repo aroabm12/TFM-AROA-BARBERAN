@@ -1,0 +1,65 @@
+caso,objetivo,meta,comidas,dias,dieta,alergias,no_gustan,productos,total,kcal_dia,cobertura,avisos,ok_alergenos,ok_dieta,ok_no_gustan,ok_meta,productos_modelo,ok_estimados,ok_global
+sin exclusiones,alta_proteina,140.0,3,7,,,,14,62.99,1774,104,,True,True,True,True,1,True,True
+sin exclusiones,alta_proteina,140.0,4,7,,,,14,64.42,1913,104,,True,True,True,True,1,True,True
+sin exclusiones,alta_proteina,140.0,5,7,,,,14,64.22,1870,98,,True,True,True,True,1,True,True
+sin exclusiones,ganar_musculo,150.0,3,7,,,,14,70.34,2467,105,,True,True,True,True,0,True,True
+sin exclusiones,ganar_musculo,150.0,4,7,,,,13,69.27,2498,102,,True,True,True,True,0,True,True
+sin exclusiones,ganar_musculo,150.0,5,7,,,,14,70.92,2681,108,,True,True,True,True,0,True,True
+sin exclusiones,deficit,1800.0,3,7,,,,18,91.39,1784,105,,True,True,True,True,0,True,True
+sin exclusiones,deficit,1800.0,4,7,,,,18,91.39,1795,105,,True,True,True,True,0,True,True
+sin exclusiones,deficit,1800.0,5,7,,,,18,91.39,1816,106,,True,True,True,True,0,True,True
+sin exclusiones,baja_grasa,2000.0,3,7,,,,14,62.71,2007,100,,True,True,True,True,0,True,True
+sin exclusiones,baja_grasa,2000.0,4,7,,,,14,62.71,2023,101,,True,True,True,True,0,True,True
+sin exclusiones,baja_grasa,2000.0,5,7,,,,14,62.71,2028,102,,True,True,True,True,0,True,True
+sin exclusiones,mantener,2200.0,3,7,,,,13,55.79,2163,118,,True,True,True,True,0,True,True
+sin exclusiones,mantener,2200.0,4,7,,,,13,54.69,2139,114,,True,True,True,True,0,True,True
+sin exclusiones,mantener,2200.0,5,7,,,,14,56.14,2213,115,,True,True,True,True,0,True,True
+sin exclusiones,sano,,3,7,,,,14,51.72,1527,105,,True,True,True,True,0,True,True
+sin exclusiones,sano,,4,7,,,,14,55.4,1702,120,,True,True,True,True,0,True,True
+sin exclusiones,sano,,5,7,,,,15,56.45,1804,123,,True,True,True,True,0,True,True
+otros días de compra,alta_proteina,140.0,4,3,,,,13,56.63,1818,106,,True,True,True,True,1,True,True
+otros días de compra,deficit,1800.0,4,3,,,,15,58.45,1754,108,,True,True,True,True,0,True,True
+otros días de compra,alta_proteina,140.0,4,14,,,,16,94.69,1882,101,,True,True,True,True,1,True,True
+otros días de compra,deficit,1800.0,4,14,,,,20,146.54,1767,101,,True,True,True,True,0,True,True
+dieta vegano,alta_proteina,140.0,4,7,vegano,,,10,46.52,2629,99,,True,True,True,True,0,True,True
+dieta vegano,deficit,1800.0,4,7,vegano,,,13,58.35,1863,93,Con tus exclusiones llegamos al 93 % de tu proteína. Te faltan unos 56 g en total.,True,True,True,True,0,True,True
+dieta vegano,mantener,2200.0,4,7,vegano,,,10,43.07,2189,109,,True,True,True,True,0,True,True
+dieta vegano,sano,,4,7,vegano,,,12,45.14,1818,105,,True,True,True,True,0,True,True
+dieta vegetariano,alta_proteina,140.0,4,7,vegetariano,,,12,76.97,2607,99,,True,True,True,True,0,True,True
+dieta vegetariano,deficit,1800.0,4,7,vegetariano,,,15,71.74,1809,87,Con tus exclusiones llegamos al 87 % de tu proteína. Te faltan unos 107 g en total.,True,True,True,True,0,True,True
+dieta vegetariano,mantener,2200.0,4,7,vegetariano,,,13,57.57,2177,101,,True,True,True,True,0,True,True
+dieta vegetariano,sano,,4,7,vegetariano,,,14,58.99,1722,105,,True,True,True,True,0,True,True
+dieta pescetariano,alta_proteina,140.0,4,7,pescetariano,,,14,63.52,2064,101,,True,True,True,True,0,True,True
+dieta pescetariano,deficit,1800.0,4,7,pescetariano,,,17,78.9,1746,110,,True,True,True,True,0,True,True
+dieta pescetariano,mantener,2200.0,4,7,pescetariano,,,14,52.97,2157,102,,True,True,True,True,0,True,True
+dieta pescetariano,sano,,4,7,pescetariano,,,15,58.21,1571,119,,True,True,True,True,0,True,True
+dieta flexitariano,alta_proteina,140.0,4,7,flexitariano,,,14,64.42,1913,104,,True,True,True,True,1,True,True
+dieta flexitariano,deficit,1800.0,4,7,flexitariano,,,18,91.39,1795,105,,True,True,True,True,0,True,True
+dieta flexitariano,mantener,2200.0,4,7,flexitariano,,,13,54.69,2139,114,,True,True,True,True,0,True,True
+dieta flexitariano,sano,,4,7,flexitariano,,,14,55.4,1702,120,,True,True,True,True,0,True,True
+alergia gluten,alta_proteina,140.0,4,7,,gluten,,14,67.55,2104,102,,True,True,True,True,0,True,True
+alergia gluten,deficit,1800.0,4,7,,gluten,,18,81.68,1792,99,,True,True,True,True,0,True,True
+alergia lactosa,alta_proteina,140.0,4,7,,lactosa,,14,66.9,2122,104,,True,True,True,True,0,True,True
+alergia lactosa,deficit,1800.0,4,7,,lactosa,,18,91.54,1854,102,,True,True,True,True,0,True,True
+alergia frutos_secos,alta_proteina,140.0,4,7,,frutos_secos,,14,66.7,2137,106,,True,True,True,True,0,True,True
+alergia frutos_secos,deficit,1800.0,4,7,,frutos_secos,,18,93.31,1776,99,,True,True,True,True,0,True,True
+alergia cacahuete,alta_proteina,140.0,4,7,,cacahuete,,14,66.7,2137,106,,True,True,True,True,0,True,True
+alergia cacahuete,deficit,1800.0,4,7,,cacahuete,,18,97.26,1772,99,,True,True,True,True,0,True,True
+alergia huevo,alta_proteina,140.0,4,7,,huevo,,14,66.65,2261,107,,True,True,True,True,0,True,True
+alergia huevo,deficit,1800.0,4,7,,huevo,,18,88.49,1843,115,,True,True,True,True,0,True,True
+alergia soja,alta_proteina,140.0,4,7,,soja,,14,70.21,2256,106,,True,True,True,True,0,True,True
+alergia soja,deficit,1800.0,4,7,,soja,,17,75.85,1782,99,,True,True,True,True,0,True,True
+alergia pescado_marisco,alta_proteina,140.0,4,7,,pescado_marisco,,13,58.37,2178,101,,True,True,True,True,0,True,True
+alergia pescado_marisco,deficit,1800.0,4,7,,pescado_marisco,,18,86.89,1834,113,,True,True,True,True,0,True,True
+alergia sesamo,alta_proteina,140.0,4,7,,sesamo,,14,66.7,2137,106,,True,True,True,True,0,True,True
+alergia sesamo,deficit,1800.0,4,7,,sesamo,,17,86.39,1766,101,,True,True,True,True,0,True,True
+alergia mostaza,alta_proteina,140.0,4,7,,mostaza,,14,66.65,2261,107,,True,True,True,True,0,True,True
+alergia mostaza,deficit,1800.0,4,7,,mostaza,,18,88.89,1800,103,,True,True,True,True,0,True,True
+vegano + gluten + soja,alta_proteina,140.0,4,7,vegano,gluten|soja,,11,52.77,2790,102,,True,True,True,True,0,True,True
+vegano + frutos secos + soja,deficit,1800.0,4,7,vegano,frutos_secos|soja,,14,68.2,1835,89,Con tus exclusiones llegamos al 89 % de tu proteína. Te faltan unos 91 g en total.,True,True,True,True,0,True,True
+lactosa + huevo + pescado,alta_proteina,140.0,4,7,,lactosa|huevo|pescado_marisco,,13,58.52,2287,100,,True,True,True,True,0,True,True
+lactosa + gluten,mantener,2200.0,4,7,,lactosa|gluten,,13,59.19,2167,104,,True,True,True,True,0,True,True
+alergia escrita a mano (kiwi),alta_proteina,140.0,4,7,,kiwi,,14,66.7,2137,106,,True,True,True,True,0,True,True
+no gustan pescado y coliflor,alta_proteina,140.0,4,7,,,pescado|coliflor,13,59.02,1889,100,,True,True,True,True,1,True,True
+no gustan atún y pimiento,deficit,1800.0,4,7,,,atun|pimiento,18,93.19,1829,112,,True,True,True,True,0,True,True
+no gustan pollo,ganar_musculo,150.0,4,7,,,pollo,13,73.21,2502,103,,True,True,True,True,0,True,True
