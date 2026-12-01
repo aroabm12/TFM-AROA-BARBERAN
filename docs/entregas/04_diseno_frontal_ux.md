@@ -156,7 +156,7 @@ Las pantallas de estas ideas están dibujadas en la Figura 10 para enseñar haci
   - Una tabla hecha a mano con las raciones y si es congelable, para todas las categorías.
   - La extracción de alérgenos e ingredientes de los datos de Open Food Facts que ya tengo descargados, que ahora mismo no están en la tabla Silver.
   - Una regla de seguridad: a quien declare una alergia o intolerancia no le ofreceré productos de los que no tenga información de ingredientes.
-- **Tecnología:** pienso programar la aplicación con Streamlit, porque permite montar un asistente por pasos en Python reutilizando los notebooks y las tablas que ya tengo.
+- **Tecnología:** al probar Streamlit vi que no me daba el control que necesitaba sobre el diseño de los mockups, así que programé la aplicación como una página web servida con Flask (Python). Reutiliza las tablas y las reglas que ya tenía, y el asistente por pasos, la lista de la compra y las fichas de producto los hice en HTML y JavaScript.
 
 ### Riesgos que veo
 
