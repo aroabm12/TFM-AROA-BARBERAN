@@ -90,7 +90,7 @@ def cargar():
     p["buscable"] = (p["nombre"].map(sin_tildes) + " " + p["categoria"].map(sin_tildes))
     # ingredientes de aliño: no se proponen como alimento base de la compra
     aliños = (r"\b(?:limon|limones|lima|limas|ajo|ajos|jengibre|guindilla|guindillas|perejil|albahaca|"
-              r"cilantro|hierbabuena|menta|laurel|romero|tomillo|oregano|cebollino)\b")
+              r"cilantro|hierbabuena|menta|laurel|romero|tomillo|oregano|cebollino|yema|yemas)\b")
     p = p[~p["nombre"].map(sin_tildes).str.lower().str.contains(aliños, regex=True)]
     return p.reset_index(drop=True)
 
@@ -285,7 +285,8 @@ def fmt_producto(it, dias):
     f, env = it["fila"], it["envases"]
     racs = int(it["plan"])
     modelo = f["fuente_nutricional"] == "estimacion_modelo"
-    estimada = modelo or f["fuente_nutricional"] == "valor_referencia"
+    # se avisa de que la proteína es estimada solo cuando es relevante (no en fruta o patata, que casi no aportan)
+    estimada = modelo or (f["fuente_nutricional"] == "valor_referencia" and float(f["prot_racion"] or 0) >= 4)
     consejo = ""
     if str(f["congelable"]) == "si" and racs >= 4 and dias >= 4:
         consejo = f["consejo"] or "Se puede congelar"
