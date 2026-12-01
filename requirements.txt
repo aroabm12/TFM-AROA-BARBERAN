@@ -4,3 +4,4 @@ numpy
 jupyter
 scikit-learn
 flask
+gunicorn
