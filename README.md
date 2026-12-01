@@ -1,5 +1,7 @@
 # TFM: Lista de la compra ajustada a un objetivo nutricional (Mercadona)
 
+**Aplicación publicada:** https://compra-a-tu-medida.onrender.com (la primera carga puede tardar hasta un minuto, porque el plan gratuito duerme la app cuando no se usa).
+
 Herramienta para hacer la compra en Mercadona según un objetivo nutricional (por ejemplo, una dieta alta en proteína o un déficit calórico). La aplicación se llama "Compra a tu medida": le dices tu objetivo, cuántos días compras y qué no puedes o no quieres comer, y te propone qué comprar, cuántas raciones da cada producto, cuánto cuesta y qué se puede congelar.
 
 Este repositorio contiene la preparación de datos (entrega 2), el experimento de Machine Learning para estimar la proteína de los productos sin datos nutricionales (entrega 3), el diseño del frontal con sus mockups (entrega 4) y la aplicación funcional del MVP.

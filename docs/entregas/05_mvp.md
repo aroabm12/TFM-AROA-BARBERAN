@@ -110,6 +110,10 @@ Las pruebas detectaron dos fallos que corregí: una compra vegana o vegetariana 
 
 ## 9. Cómo ejecutarlo
 
+**Versión publicada:** https://compra-a-tu-medida.onrender.com. La primera carga puede tardar hasta un minuto, porque el plan gratuito de Render duerme la aplicación cuando no se usa.
+
+**En local:**
+
 Las instrucciones están en el `README.md`. En resumen:
 
 ```
