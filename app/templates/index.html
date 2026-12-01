@@ -4,88 +4,155 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Compra a tu medida</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--teal:#0e7c86;--teal-d:#0a5f67;--teal-l:#e3f1f2;--ink:#14272b;--mut:#5d7276;--line:#dbe5e7;--bg:#f3f8f8;--org:#b85c00;--org-bg:#fdeedd;--blue:#35588f;--blue-bg:#e8eef7}
+:root{--teal:#0e7c86;--teal-d:#0a5f67;--teal-l:#e0f0f3;--ink:#14272b;--mut:#6b7c80;--line:#dfe5e7;--bg:#f2f8f8;--org:#b85c00;--org-bg:#fdf4ec;--org-line:#f0c9a0;--blue:#35588f;--blue-bg:#e8eef7;--green:#1f6b3a;--green-bg:#e0f3e6}
 *{box-sizing:border-box}
 body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
-.app{display:grid;grid-template-columns:260px 1fr 320px;min-height:100vh;max-width:1280px;margin:0 auto;border-left:1px solid var(--line);border-right:1px solid var(--line)}
-.side{padding:28px 24px;border-right:1px solid var(--line);background:#fff}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;line-height:1.15;margin-bottom:34px}
-.brand img{width:40px;height:40px}
+button{font:inherit;color:inherit}
+#app{max-width:1240px;margin:28px auto;padding:0 20px}
+.frame{display:grid;grid-template-columns:224px 1fr;border:1px solid var(--line);border-radius:30px;overflow:hidden;background:#fff;min-height:720px}
+.frame2{border:1px solid var(--line);border-radius:30px;overflow:hidden;background:#fff;min-height:720px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 44px;border-bottom:1px solid var(--line);background:#fff}
+.topr{display:flex;gap:18px;font-size:16px}
+.topr button{background:none;border:0;cursor:pointer;padding:0}
+.body{background:var(--bg);padding:38px 44px 52px;min-height:640px}
+.side{padding:28px 22px;border-right:1px solid var(--line);background:#fff}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px;line-height:1.12}
+.brand svg{width:50px;height:50px;flex:none}
+.top .brand svg{width:44px;height:44px}
+.side .brand{margin-bottom:38px}
 .steps{list-style:none;margin:0;padding:0}
-.steps li{display:flex;align-items:center;gap:12px;padding:9px 0;color:var(--mut);font-size:15px}
-.steps .n{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex:none}
-.steps li.click{cursor:pointer}.steps li.click:hover{color:var(--teal)}
+.steps li{display:flex;align-items:center;gap:12px;padding:10px 0;color:var(--mut);font-size:16px}
+.steps .n{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;flex:none;color:var(--mut)}
 .steps li.done{color:var(--ink)}.steps li.done .n{background:var(--teal);border-color:var(--teal);color:#fff}
 .steps li.now{color:var(--ink);font-weight:700}.steps li.now .n{border-color:var(--teal);color:var(--teal)}
-main{padding:34px 40px 60px;background:var(--bg)}
-.kicker{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:600}
-h1{font-size:32px;line-height:1.15;margin:6px 0 8px}
-.sub{color:var(--mut);margin:0 0 24px;font-size:16px;line-height:1.45}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-bottom:22px}
-.card{background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;display:flex;gap:12px;align-items:center;text-align:left;font:inherit;color:inherit}
-.card:hover{border-color:#9cc9cd}.card.sel{border-color:var(--teal);background:var(--teal-l)}
-.card .ic{width:36px;height:36px;border-radius:9px;background:var(--teal-l);color:var(--teal);display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
-.card.sel .ic{background:var(--teal);color:#fff}
-.card b{display:block;font-size:16px}.card span.d{font-size:13px;color:var(--mut)}
-.big{display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px 10px;gap:4px}
-.big .num{font-size:34px;font-weight:800}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
-.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-size:15px;cursor:pointer;color:var(--ink)}
+.steps li.click{cursor:pointer}.steps li.click:hover{color:var(--teal)}
+main{background:var(--bg);padding:38px 38px 52px;min-width:0}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 264px;gap:38px;align-items:start}
+.mprog{display:none}
+.kicker{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);font-weight:600}
+h1{font-size:35px;line-height:1.1;margin:8px 0 10px;font-weight:800;letter-spacing:-.01em}
+.sub{color:var(--mut);margin:0 0 24px;font-size:17px;line-height:1.45}
+.lab{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);font-weight:600;margin:28px 0 10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:26px}
+.opt{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:15px;cursor:pointer;display:flex;gap:14px;align-items:center;text-align:left;min-height:88px}
+.opt:hover{border-color:#9cc9cd}.opt.sel{border-color:var(--teal);background:var(--teal-l)}
+.opt .ic{width:44px;height:44px;border-radius:12px;background:var(--teal-l);color:var(--teal);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;flex:none}
+.opt.sel .ic{background:var(--teal);color:#fff}
+.opt b{display:block;font-size:16px;line-height:1.15;margin-bottom:3px}.opt .d{font-size:13.5px;color:var(--mut);line-height:1.3}
+.meal{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 14px;gap:2px;min-height:170px;justify-content:flex-start}
+.meal .num{font-size:50px;font-weight:800;line-height:1.1}.meal.sel .num{color:var(--teal)}
+.meal b{font-size:19px}.meal .d{font-size:15px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 19px;font-size:16px;cursor:pointer;color:var(--ink)}
 .chip.sel{background:var(--teal);border-color:var(--teal);color:#fff}
-.chip.dash{border-style:dashed;color:var(--mut)}
-.lab{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:600;margin:20px 0 4px}
-input[type=text],input[type=number]{font:inherit;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;width:100%;max-width:420px;background:#fff}
-.hint{max-width:560px;margin:12px 0 4px;padding:11px 14px;border-radius:12px;background:var(--blue-bg);color:var(--blue);font-size:14px;line-height:1.45}
-.btn{background:var(--teal);color:#fff;border:0;border-radius:14px;padding:15px 28px;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.chip.dash{border-style:dashed;color:var(--mut);background:transparent}
+.xchip{margin-left:8px;cursor:pointer}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:22px 24px}
+.card h4{margin:0 0 6px;font-size:17px}
+.card p{margin:0;color:var(--mut);font-size:16px;line-height:1.45}
+input[type=text],input[type=number]{font:inherit;font-size:17px;padding:14px 20px;border:1.5px solid var(--line);border-radius:999px;width:100%;max-width:480px;background:#fff;color:var(--ink)}
+input:focus{outline:2px solid var(--teal);outline-offset:1px}
+.hint{max-width:640px;margin:14px 0 4px;padding:16px 20px;border-radius:16px;background:var(--blue-bg);color:var(--blue);font-size:16px;line-height:1.45}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:18px;padding:17px 34px;font-size:18px;font-weight:700;cursor:pointer}
 .btn:hover{background:var(--teal-d)}.btn.sec{background:#fff;color:var(--teal);border:2px solid var(--teal)}
-.back{background:none;border:0;font:inherit;color:var(--mut);cursor:pointer;margin-left:14px;font-size:15px}
-.nav{margin-top:26px;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
-.slider{width:100%;max-width:520px;accent-color:var(--teal)}
-.bignum{font-size:64px;font-weight:800;color:var(--teal);line-height:1}.bignum small{font-size:26px}
-.panel{padding:34px 28px;background:#fff;border-left:1px solid var(--line)}
-.sumbox{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--bg)}
-.sumbox h3{margin:0 0 10px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
-.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
-.row:last-child{border:0}.row span:first-child{color:var(--mut)}.row b{text-align:right}
-.total{font-size:34px;font-weight:800;color:var(--teal)}
-.grp{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);font-weight:700;margin:22px 0 4px}
-.prod{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
-.prod2{border-bottom:1px solid var(--line)}.prod:hover .pn{color:var(--teal)}
-.pn{font-weight:600;font-size:16px}.pr{color:var(--mut);font-size:13px}
-.price{font-weight:700;font-size:16px;white-space:nowrap}
-.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;margin:5px 6px 0 0}
-.tag.c{background:var(--blue-bg);color:var(--blue)}.tag.e{background:var(--org-bg);color:var(--org)}
-.aviso{background:var(--org-bg);color:#6b3500;border-radius:12px;padding:12px 14px;margin:14px 0;font-size:14px;line-height:1.45}
-.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--teal)}
-.chk{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
-.chk input{width:22px;height:22px;accent-color:var(--teal);margin-top:2px}
-.chk.on .pn{text-decoration:line-through;color:var(--mut)}
-.tengo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}.tengo .chip{padding:2px 12px}.tag.v{background:#e0f3e6;color:#1f6b3a}
-.modal{position:fixed;inset:0;background:rgba(10,30,34,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
-.mbox{background:#fff;border-radius:20px;max-width:460px;width:100%;padding:26px;max-height:90vh;overflow:auto}
-.mbox h2{margin:0 0 4px;font-size:22px}
-.cross{float:right;background:none;border:0;font-size:26px;cursor:pointer;color:var(--mut)}
-.xchip{margin-left:6px;cursor:pointer;opacity:.8}
-.load{padding:80px 0;text-align:center;color:var(--mut);font-size:18px}
+.btn:disabled{opacity:.45;cursor:default}
+.link{background:none;border:0;cursor:pointer;font-size:17px;color:var(--ink);padding:0 4px}
+.link.mut{color:var(--mut);font-size:15px}
+.nav{margin-top:30px;display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+.slider{width:100%;max-width:660px;accent-color:var(--teal);height:8px;cursor:pointer}
+.mm{display:flex;justify-content:space-between;max-width:660px;color:var(--mut);font-size:15px;margin-top:4px}
+.bignum{font-size:100px;font-weight:800;color:var(--teal);line-height:1;letter-spacing:-.03em}
+.bignum small{font-size:40px;font-weight:700;letter-spacing:0}.bignum span{font-size:24px;color:var(--ink);font-weight:500;letter-spacing:0;margin-left:6px}
+.sumbox{border:1.5px solid var(--line);border-radius:26px;padding:26px 28px;background:#fff}
+.sumbox h3{margin:0 0 12px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.row{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.row:last-child{border:0}.row span:first-child{color:var(--mut)}.row b{text-align:right;font-weight:700;white-space:nowrap}
+.total{font-size:46px;font-weight:800;color:var(--teal);line-height:1.1;margin:6px 0 10px;letter-spacing:-.02em}
+.g2{column-count:2;column-gap:36px}
+.g{break-inside:avoid;margin-bottom:20px}
+.grp{font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--teal);font-weight:700;margin:6px 0 6px}
+.prod2{border-bottom:1px solid var(--line);padding:12px 0 10px}
+.prod{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;cursor:pointer}
+.prod:hover .pn{color:var(--teal)}
+.pn{font-weight:700;font-size:17px;line-height:1.2}.pr{color:var(--mut);font-size:14.5px;margin-top:2px}
+.price{font-weight:700;font-size:17px;white-space:nowrap}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:3px 11px;border-radius:12px;margin:7px 8px 0 0}
+.tag.c{background:var(--blue-bg);color:var(--blue)}.tag.e{background:#fdeedd;color:var(--org)}.tag.v{background:var(--green-bg);color:var(--green)}
+.aviso{background:#fdeedd;color:#6b3500;border-radius:14px;padding:14px 18px;margin:12px 0;font-size:16px;line-height:1.45}
+.tip{background:var(--teal-l);border-radius:22px;padding:22px 26px;margin:14px 0 6px}
+.tip b{display:block;font-size:19px;margin-bottom:4px}.tip span{font-size:17px;color:#1d5f66;line-height:1.45}
+.foot{font-size:14px;color:var(--mut);margin-top:18px;line-height:1.45}
+.tengo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:15px}
+.tengo .chip{padding:3px 14px;font-size:15px}
+.bar{height:11px;background:#dde5e7;border-radius:99px;overflow:hidden;margin:12px 0 22px}.bar i{display:block;height:100%;background:var(--teal);border-radius:99px}
+.chk{display:flex;gap:16px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.chk input{display:none}
+.chk .box{width:32px;height:32px;border-radius:9px;border:2px solid #c9c9dd;background:#fff;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;font-weight:800}
+.chk.on .box{background:var(--teal);border-color:var(--teal)}
+.chk.on .pn{text-decoration:line-through;color:#a3a8b8}.chk.on .price{color:#a3a8b8}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:560px;margin:22px 0 8px}
+.tile{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:16px 10px;text-align:center}
+.tile.sel{background:var(--teal-l);border-color:var(--teal)}
+.tile b{display:block;font-size:30px;line-height:1.15}.tile span{font-size:14px;color:var(--mut)}
+.est{background:var(--org-bg);border:1.5px solid var(--org-line);border-radius:26px;padding:26px 28px}
+.est .tg{display:inline-block;background:#fdeedd;color:var(--org);font-weight:700;font-size:14px;padding:4px 12px;border-radius:999px}
+.big{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:22px 0 14px;font-size:16px;font-weight:700}.big em{white-space:nowrap}
+.big em{font-style:normal;font-size:30px;font-weight:800;color:var(--org)}
+.big.ok em{color:var(--teal)}
+.scale{position:relative;height:16px;margin:8px 0 0;border-bottom:3px solid var(--ink)}
+.scale i{position:absolute;bottom:-3px;height:16px;background:repeating-linear-gradient(135deg,#e8a21f 0 6px,#f6d089 6px 12px)}
+.scl{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);margin-top:6px}
+.pcard{display:flex;gap:16px;align-items:center;text-align:left;width:100%;max-width:640px;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:18px 20px;cursor:pointer;margin-bottom:12px}
+.pcard.sel{background:var(--teal-l);border-color:var(--teal)}
+.pcard.dash{border-style:dashed;background:transparent}
+.pcard .ic{width:52px;height:52px;border-radius:14px;background:var(--teal-l);color:var(--teal);font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;font-size:18px}
+.pcard.sel .ic{background:var(--teal);color:#fff}
+.pcard b{display:block;font-size:19px}.pcard .d{color:var(--mut);font-size:15px}
+.wel{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:30px;overflow:hidden;min-height:720px}
+.welL{background:var(--teal);color:#fff;padding:70px 64px;display:flex;flex-direction:column;justify-content:space-between}
+.welL .brand{font-size:22px}.welL .brand svg{width:60px;height:60px}
+.welL h1{font-size:66px;line-height:1.05;margin:0;letter-spacing:-.02em}
+.welR{padding:70px 64px;background:#fff}
+.how{display:flex;flex-direction:column;gap:0;margin:14px 0 26px}
+.how div{display:flex;gap:16px;align-items:center;border:1.5px solid var(--line);padding:18px 20px;border-radius:20px;margin-bottom:-1.5px}
+.how .n{width:42px;height:42px;border-radius:12px;background:var(--teal-l);color:var(--teal);font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;font-size:18px}
+.how b{display:block;font-size:19px}.how span{color:var(--mut);font-size:16px}
+.mtotal{display:none}
 @media (max-width:980px){
- .app{grid-template-columns:1fr;border:0}.side{border:0;padding:16px 18px 0}.steps{display:flex;gap:6px;overflow:auto}.steps li{flex-direction:column;font-size:11px;gap:3px;padding:2px 6px}
- .brand{margin-bottom:12px}main{padding:20px 18px 40px}h1{font-size:26px}.panel{border-left:0;border-top:1px solid var(--line);padding:20px 18px}.bignum{font-size:54px}
+ #app{margin:0;padding:0}
+ .frame,.frame2,.wel{border:0;border-radius:0;display:block;min-height:100vh}
+ .side{display:none}
+ main,.body{padding:22px 20px 40px}
+ .top{padding:14px 20px}
+ .cols{display:block}
+ .cols>.panel{display:none}
+ .cols>.panel.show{display:block;margin-top:22px}
+ .mprog{display:flex;gap:7px;margin-bottom:20px}.mprog i{flex:1;height:6px;border-radius:9px;background:#dde5e7}.mprog i.on{background:var(--teal)}
+ h1{font-size:30px}.sub{font-size:16px}
+ .grid3{grid-template-columns:1fr}
+ .grid3.meals{grid-template-columns:repeat(3,1fr)}
+ .meal{min-height:130px;padding:16px 6px}.meal .num{font-size:38px}.meal b{font-size:16px}.meal .d{font-size:12px}
+ .opt{min-height:70px;padding:14px}.opt .ic{width:42px;height:42px;font-size:17px}.opt b{font-size:17px}
+ .bignum{font-size:84px}.bignum small{font-size:30px}
+ .btn{width:100%;padding:17px}
+ .g2{column-count:1}
+ .chip{font-size:16px;padding:9px 16px}
+ .welL{padding:26px 24px;min-height:0;border-radius:0 0 28px 28px;margin:12px;border-radius:28px}
+ .welL h1{font-size:44px;margin-top:70px}
+ .welR{padding:20px 24px}
+ .total{font-size:42px}
 }
-@media print{.side,.nav,.panel .btn,.noprint{display:none!important}.app{display:block}}
+@media print{.side,.nav,.noprint,.top,.tengo,.mprog{display:none!important}#app{margin:0;padding:0}.frame,.frame2{display:block;border:0}.panel{margin-top:16px}}
 </style>
 </head>
 <body>
-<div class="app">
- <aside class="side">
-  <div class="brand"><img src="/logo.png" alt=""><span>Compra<br>a tu medida</span></div>
-  <ul class="steps" id="steps"></ul>
- </aside>
- <main id="main"></main>
- <aside class="panel" id="panel"></aside>
-</div>
-<div id="modal"></div>
+<div id="app"></div>
 <script>
+const LOGO=(inv)=>`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="22" fill="${inv?"#fff":"#0e7c86"}"/><path d="M18 44H82L74 78Q73 83 68 83H32Q27 83 26 78Z" fill="${inv?"#0e7c86":"#fff"}"/><path d="M33 44Q50 10 67 44" stroke="${inv?"#0e7c86":"#fff"}" stroke-width="7" fill="none" stroke-linecap="round"/><g fill="${inv?"#fff":"#0e7c86"}"><rect x="33" y="52" width="4" height="14" rx="2"/><rect x="42" y="52" width="4" height="8" rx="2"/><rect x="51" y="52" width="4" height="14" rx="2"/><rect x="60" y="52" width="4" height="8" rx="2"/><rect x="69" y="52" width="4" height="14" rx="2"/></g></svg>`;
+const BRAND=(inv)=>`<div class="brand">${LOGO(inv)}<span>Compra<br>a tu medida</span></div>`;
 const OBJ=[
  {id:"deficit",t:"Déficit calórico",d:"Perder peso sin pasar hambre",i:"−"},
  {id:"alta_proteina",t:"Alta en proteína",d:"Más proteína en cada comida",i:"P"},
@@ -95,164 +162,201 @@ const OBJ=[
  {id:"sano",t:"Comer más sano",d:"Sin cifras, solo mejor",i:"S"}];
 const DIETAS=[["vegano","Vegano"],["vegetariano","Vegetariano"],["pescetariano","Pescetariano"],["flexitariano","Flexitariano"]];
 const ALER=[["gluten","Gluten"],["lactosa","Lactosa"],["frutos_secos","Frutos secos"],["cacahuete","Cacahuete"],["huevo","Huevo"],["soja","Soja"],["pescado_marisco","Pescado y marisco"],["sesamo","Sésamo"],["mostaza","Mostaza"]];
-const COMIDAS={3:"desayuno, comida, cena",4:"+ merienda o almuerzo",5:"desayuno, almuerzo, comida, merienda, cena"};
+const COMIDAS={3:["Tres comidas","Desayuno, comida y cena"],4:["Cuatro comidas","Desayuno, comida, merienda y cena (o almuerzo)"],5:["Cinco comidas","Desayuno, almuerzo, comida, merienda y cena"]};
 const DIAS=[3,5,7,10,14];
 const NOMBRE_AL={gluten:"gluten",leche:"leche",huevo:"huevo",frutos_secos:"frutos secos",cacahuete:"cacahuete",soja:"soja",pescado:"pescado",crustaceos:"crustáceos",moluscos:"moluscos",sesamo:"sésamo",mostaza:"mostaza",apio:"apio",sulfitos:"sulfitos",altramuces:"altramuces"};
-let S={tengo:{},edit:null,max:0,paso:0,objetivo:null,meta:null,comidas:4,dias:7,dieta:null,alergias:[],alergias_otras:[],no_gustan:[],res:null,marcados:{},lista:false};
+const CFG={
+ alta_proteina:{u:"g",min:60,max:220,def:140,q:"¿Cuánta proteína quieres al día?",t:"Proteína",peso:true},
+ ganar_musculo:{u:"g",min:80,max:240,def:150,q:"¿Cuánta proteína quieres al día?",t:"Proteína",peso:true},
+ deficit:{u:"kcal",min:1200,max:2600,def:1800,q:"¿Cuántas calorías quieres al día?",t:"Calorías",step:50},
+ baja_grasa:{u:"kcal",min:1500,max:3200,def:2000,q:"¿Cuántas calorías quieres al día?",t:"Calorías",step:50},
+ mantener:{u:"kcal",min:1600,max:3400,def:2200,q:"¿Cuántas calorías comes al día?",t:"Calorías",step:50}};
+const NUEVO=()=>({objetivo:null,meta:null,comidas:4,dias:7,otroDias:false,dieta:null,alergias:[],alergias_otras:[],no_gustan:[],res:null,ult:null,marcados:{},tengo:{},edit:null,ficha:null,max:1,paso:1});
+let S=Object.assign({vista:"bienvenida",perfSel:null,focus:null},NUEVO());
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const eur=n=>n.toLocaleString("es-ES",{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
 const num=n=>Math.round(n).toLocaleString("es-ES");
-const CFG={ // meta del paso 2 según objetivo
- alta_proteina:{u:"g",min:60,max:220,def:140,q:"¿Cuánta proteína quieres al día?",t:"proteína",peso:true},
- ganar_musculo:{u:"g",min:80,max:240,def:150,q:"¿Cuánta proteína quieres al día?",t:"proteína",peso:true},
- deficit:{u:"kcal",min:1200,max:2600,def:1800,q:"¿Cuántas calorías quieres al día?",t:"calorías",step:50},
- baja_grasa:{u:"kcal",min:1500,max:3200,def:2000,q:"¿Cuántas calorías quieres al día?",t:"calorías",step:50},
- mantener:{u:"kcal",min:1600,max:3400,def:2200,q:"¿Cuántas calorías comes al día?",t:"calorías",step:50}};
-function pasosSide(){
- const n=["Objetivo","Tu meta","Comidas y días","Exclusiones","Tu compra"];
- $("steps").innerHTML=n.map((t,i)=>{const p=i+1,c=S.paso>p?"done":S.paso===p?"now":"";const ok=p<=S.max&&p!==S.paso;return `<li class="${c} ${ok?"click":""}" ${ok?`onclick="irPaso(${p})"`:""}><span class="n">${S.paso>p?"✓":p}</span>${t}</li>`}).join("");
-}
-function resumen(){
- const o=OBJ.find(x=>x.id===S.objetivo);let h="";
- if(S.res){return panelRes()}
- if(S.paso>=1&&S.paso<=4){
-  const r=[];
-  if(o)r.push(["Objetivo",o.t]);
-  if(S.meta&&CFG[S.objetivo])r.push([CFG[S.objetivo].t[0].toUpperCase()+CFG[S.objetivo].t.slice(1),S.meta+" "+CFG[S.objetivo].u+" al día"]);
-  if(S.paso>3)r.push(["Comidas al día",S.comidas],["Días de compra",S.dias]);
-  if(S.paso>4)r.push(["Filtros",filtrosTxt()]);
-  h=`<div class="sumbox"><h3>Tu resumen</h3>${r.map(x=>`<div class="row"><span>${x[0]}</span><b>${esc(x[1])}</b></div>`).join("")||"<span style='color:var(--mut)'>Aquí irá lo que vayas eligiendo.</span>"}</div>`;
- }
- $("panel").innerHTML=h;
-}
-function filtrosTxt(){
- const f=[];if(S.dieta)f.push(S.dieta);
- S.alergias.forEach(a=>f.push(ALER.find(x=>x[0]===a)[1].toLowerCase()));
- f.push(...S.alergias_otras,...S.no_gustan);
- return f.length?f.join(", "):"ninguno";
-}
-function irPaso(p){
- if(p===5&&S.ult){S.res=S.ult;S.paso=5;S.lista=false;pasosSide();vistaCompra();window.scrollTo(0,0);return}
- ir(p)}
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const protGoal=()=>["alta_proteina","ganar_musculo"].includes(S.objetivo);
+const objTxt=()=>(OBJ.find(x=>x.id===S.objetivo)||{}).t||"";
+
+/* ---------- perfiles (en el navegador) ---------- */
 function leerPerf(){try{return JSON.parse(localStorage.getItem("cm_perfiles")||"{}")}catch(e){return {}}}
 function escribirPerf(o){try{localStorage.setItem("cm_perfiles",JSON.stringify(o));return true}catch(e){return false}}
 function guardarPerf(){
  const n=($("nomperf").value||"").trim();if(!n){$("nomperf").focus();return}
  const o=leerPerf();o[n]={objetivo:S.objetivo,meta:S.meta,comidas:S.comidas,dias:S.dias,dieta:S.dieta,alergias:S.alergias,alergias_otras:S.alergias_otras,no_gustan:S.no_gustan};
- $("msgperf").textContent=escribirPerf(o)?"Perfil «"+n+"» guardado. La próxima vez lo verás al empezar.":"No se ha podido guardar en este navegador."}
-function cargarPerf(n){const d=leerPerf()[n];if(!d)return;Object.assign(S,d);S.tengo={};S.max=4;calcular()}
-function borrarPerf(n){const o=leerPerf();delete o[n];escribirPerf(o);render()}
-function ir(p){S.paso=p;S.max=Math.max(S.max,p);S.res=null;S.lista=false;render();window.scrollTo(0,0)}
-function render(){
- pasosSide();
- const m=$("main");
- if(S.paso===0){m.innerHTML=`<div class="kicker">Mercadona · tu compra según tu objetivo</div><h1>Compra solo lo que necesitas para tu objetivo</h1>
- <p class="sub">Dinos qué buscas y cuántos días compras. Te proponemos qué comprar, cuántas raciones da cada cosa, cuánto cuesta y qué puedes congelar.</p>
- ${(()=>{const n=Object.keys(leerPerf());return n.length?`<div class="lab">Tus perfiles guardados</div><div class="chips">${n.map(x=>`<span class="chip sel" style="cursor:default"><span style="cursor:pointer" onclick="cargarPerf(${JSON.stringify(x).replace(/"/g,"&quot;")})">${esc(x)}</span><span class="xchip" title="Borrar" onclick="borrarPerf(${JSON.stringify(x).replace(/"/g,"&quot;")})">×</span></span>`).join("")}</div>`:""})()}
- <div class="nav"><button class="btn" onclick="ir(1)">Empezar</button></div>`;$("panel").innerHTML="";return}
- if(S.paso===1){m.innerHTML=`<div class="kicker">Paso 1 de 5</div><h1>¿Cuál es tu objetivo?</h1><p class="sub">Adaptamos tu compra a lo que buscas.</p>
- <div class="cards">${OBJ.map(o=>`<button class="card ${S.objetivo===o.id?"sel":""}" onclick="S.objetivo='${o.id}';S.meta=CFG['${o.id}']?CFG['${o.id}'].def:null;render()"><span class="ic">${o.i}</span><span><b>${o.t}</b><span class="d">${o.d}</span></span></button>`).join("")}</div>
- <div class="nav"><button class="btn" ${S.objetivo?"":"disabled style='opacity:.5'"} onclick="ir(2)">Continuar</button></div>`}
- if(S.paso===2){const c=CFG[S.objetivo];
-  if(!c){m.innerHTML=`<div class="kicker">Paso 2 de 5</div><h1>Sin cifras, solo mejor</h1><p class="sub">No te pedimos ningún número: elegiremos productos equilibrados, con más fibra y menos sal y azúcar.</p><div class="nav"><button class="btn" onclick="ir(3)">Continuar</button><button class="back" onclick="ir(1)">‹ Atrás</button></div>`}
-  else{m.innerHTML=`<div class="kicker">Paso 2 de 5</div><h1>${c.q}</h1><p class="sub">Una pregunta distinta según tu objetivo.</p>
-  <div class="bignum" id="bn">${S.meta}<small> ${c.u}</small></div><div class="sub" style="margin:4px 0 12px">al día</div>
-  <input class="slider" type="range" min="${c.min}" max="${c.max}" step="${c.step||5}" value="${S.meta}" oninput="S.meta=+this.value;$('bn').innerHTML=S.meta+'<small> ${c.u}</small>';resumen()">
-  ${c.peso?`<div class="hint"><b>¿No lo sabes?</b> Dinos tu peso y lo calculamos (unos 1,8 g por kilo si entrenas).<br><input type="number" id="peso" placeholder="Mi peso en kg" style="margin-top:8px;max-width:200px" oninput="const v=+this.value;if(v>35&&v<200){S.meta=Math.min(${c.max},Math.max(${c.min},Math.round(v*1.8/5)*5));render();$('peso').focus()}"></div>`:""}
-  <div class="nav"><button class="btn" onclick="ir(3)">Continuar</button><button class="back" onclick="ir(1)">‹ Atrás</button></div>`}}
- if(S.paso===3){m.innerHTML=`<div class="kicker">Paso 3 de 5</div><h1>¿Cuántas comidas haces al día?</h1><p class="sub">Y para cuántos días compras.</p>
- <div class="cards">${[3,4,5].map(n=>`<button class="card big ${S.comidas===n?"sel":""}" onclick="S.comidas=${n};render()"><span class="num">${n}</span><span class="d">${COMIDAS[n]}</span></button>`).join("")}</div>
- <div class="lab">Días de compra</div><div class="chips">${DIAS.map(d=>`<button class="chip ${S.dias===d?"sel":""}" onclick="S.dias=${d};render()">${d}</button>`).join("")}</div>
- <div class="hint">Son <b>${S.comidas*S.dias} comidas</b> en ${S.dias} días. Te propondremos producto para cubrirlas.</div>
- <div class="nav"><button class="btn" onclick="ir(4)">Continuar</button><button class="back" onclick="ir(2)">‹ Atrás</button></div>`}
- if(S.paso===4){m.innerHTML=`<div class="kicker">Paso 4 de 5</div><h1>¿Qué quieres excluir?</h1><p class="sub">Filtramos tu compra con lo que nos digas.</p>
- <div class="lab">Tipo de dieta</div><div class="chips">${DIETAS.map(d=>`<button class="chip ${S.dieta===d[0]?"sel":""}" onclick="S.dieta=S.dieta==='${d[0]}'?null:'${d[0]}';render()">${d[1]}</button>`).join("")}</div>
- <div class="lab">Alergias e intolerancias</div><div class="chips">${ALER.map(a=>`<button class="chip ${S.alergias.includes(a[0])?"sel":""}" onclick="tog('${a[0]}')">${a[1]}</button>`).join("")}${S.alergias_otras.map((x,i)=>`<span class="chip sel">${esc(x)}<span class="xchip" onclick="S.alergias_otras.splice(${i},1);render()">×</span></span>`).join("")}</div>
- <input type="text" id="otraal" placeholder="Escribe otra alergia o intolerancia y pulsa Enter" onkeydown="if(event.key==='Enter'&&this.value.trim()){S.alergias_otras.push(this.value.trim());render()}">
+ $("msgperf").textContent=escribirPerf(o)?"Perfil «"+n+"» guardado. Lo verás en «Ya tengo un perfil».":"No se ha podido guardar en este navegador."}
+function descPerf(d){
+ const o=OBJ.find(x=>x.id===d.objetivo);const ex=[...(d.dieta?[d.dieta]:[]),...d.alergias.map(a=>ALER.find(x=>x[0]===a)[1].toLowerCase()),...d.alergias_otras,...d.no_gustan];
+ return (o?o.t:"")+" · "+d.comidas+" comidas"+(ex.length?" · sin "+ex.join(", "):"")}
+function usarPerf(){const d=leerPerf()[S.perfSel];if(!d)return;S=Object.assign(S,NUEVO(),d,{max:4});calcular()}
+function borrarPerf(n){const o=leerPerf();delete o[n];escribirPerf(o);if(S.perfSel===n)S.perfSel=null;render()}
+
+/* ---------- navegación ---------- */
+function go(v,p){S.vista=v;if(p)S.paso=p;S.max=Math.max(S.max,S.paso);render(true)}
+function irPaso(p){
+ if(p===5&&S.ult){S.res=S.ult;S.lista=false;go("compra");return}
+ S.res=null;S.vista="asistente";S.paso=p;render(true)}
+function empezar(){S=Object.assign(S,NUEVO(),{vista:"asistente"});render(true)}
+function volverCompra(){S.vista="compra";render(true)}
+
+/* ---------- piezas comunes ---------- */
+function sidebar(){
+ const n=["Objetivo","Tu meta","Comidas y días","Exclusiones","Tu compra"];
+ const act=S.vista==="asistente"?S.paso:5;
+ return `<aside class="side">${BRAND()}<ul class="steps">${n.map((t,i)=>{const p=i+1,c=act>p?"done":act===p?"now":"",ok=p<=S.max&&p!==act&&(p<5||S.ult);return `<li class="${c} ${ok?"click":""}" ${ok?`onclick="irPaso(${p})"`:""}><span class="n">${act>p?"✓":p}</span>${t}</li>`}).join("")}</ul></aside>`}
+function mprog(){const act=S.vista==="asistente"?S.paso:5;return `<div class="mprog">${[1,2,3,4,5].map(i=>`<i class="${i<=act?"on":""}"></i>`).join("")}</div>`}
+function excl(){const f=[...S.alergias.map(a=>ALER.find(x=>x[0]===a)[1]),...S.alergias_otras,...S.no_gustan];return f.map(cap).join(", ")}
+function filtrosTxt(){const f=[];if(S.dieta)f.push(S.dieta);S.alergias.forEach(a=>f.push(ALER.find(x=>x[0]===a)[1].toLowerCase()));f.push(...S.alergias_otras,...S.no_gustan);return f.length?f.join(", "):"ninguno"}
+function resumenHtml(){
+ const r=[];if(S.objetivo)r.push(["Objetivo",objTxt()]);
+ const c=CFG[S.objetivo];if(c&&S.meta&&S.paso>=2)r.push([c.t,S.meta+" "+c.u+" al día"]);
+ if(S.paso>=3)r.push(["Comidas al día",S.comidas],["Días de compra",S.dias]);
+ if(S.paso>=4&&S.dieta)r.push(["Dieta",cap(S.dieta)]);
+ if(S.paso>=4&&excl())r.push(["Excluyes",excl()]);
+ return `<h3>Tu resumen</h3>${r.map(x=>`<div class="row"><span>${x[0]}</span><b>${esc(x[1])}</b></div>`).join("")}`}
+function refResumen(){const e=$("resumen");if(e)e.innerHTML=resumenHtml()}
+function shell(content,panel,showPanel){return `<div class="frame">${sidebar()}<main>${mprog()}<div class="cols"><section>${content}</section><aside class="panel ${showPanel?"show":""}">${panel}</aside></div></main></div>`}
+function topFrame(right,body){return `<div class="frame2"><header class="top">${BRAND()}<div class="topr">${right}</div></header><div class="body">${body}</div></div>`}
+
+/* ---------- vistas ---------- */
+function vBienvenida(){
+ return `<div class="wel"><div class="welL">${BRAND(true)}<h1>Dinos qué buscas y te montamos la compra.</h1></div>
+ <div class="welR"><div class="lab" style="margin-top:50px">Cómo funciona</div>
+ <div class="how"><div><span class="n">1</span><p style="margin:0"><b>Elige tu objetivo</b><span>Déficit, alta en proteína, baja en grasa…</span></p></div>
+ <div><span class="n">2</span><p style="margin:0"><b>Cuéntanos qué comes y qué no</b><span>Comidas al día, días de compra y exclusiones</span></p></div>
+ <div><span class="n">3</span><p style="margin:0"><b>Recibe tu compra</b><span>Con las raciones de cada producto y el total en euros</span></p></div></div>
+ <p class="sub" style="font-size:18px">Sin calcular nada: nosotros decidimos qué comprar y para cuántas comidas da.</p>
+ <div class="nav" style="margin-top:20px"><button class="btn" onclick="empezar()">Empezar</button><button class="link" onclick="S.vista='perfiles';render(true)">Ya tengo un perfil</button></div></div></div>`}
+function vPerfiles(){
+ const P=leerPerf(),n=Object.keys(P);
+ const body=`<div class="kicker">Perfiles</div><h1>¿Para quién es la compra?</h1><p class="sub">Cada perfil guarda sus respuestas.</p>
+ ${n.length?n.map(x=>{const a=JSON.stringify(x).replace(/"/g,"&quot;");return `<div class="pcard ${S.perfSel===x?"sel":""}" onclick="S.perfSel=${a};render()"><span class="ic">${esc(x.slice(0,2))}</span><span style="flex:1"><b>${esc(x)}</b><span class="d">${esc(descPerf(P[x]))}</span></span><button class="link mut" onclick="event.stopPropagation();borrarPerf(${a})">Borrar</button></div>`}).join(""):`<div class="card" style="max-width:640px;margin-bottom:12px"><p>Todavía no tienes perfiles. Al final de tu compra puedes guardar tus respuestas como perfil.</p></div>`}
+ <div class="pcard dash" onclick="empezar()"><span class="ic">+</span><span><b>Añadir perfil</b><span class="d">Pareja, familia…</span></span></div>
+ <div class="nav"><button class="btn" ${S.perfSel&&P[S.perfSel]?"":"disabled"} onclick="usarPerf()">Usar este perfil</button><button class="link mut" onclick="S.vista='bienvenida';render(true)">‹ Volver</button></div>`;
+ return topFrame("",body)}
+function vAsistente(){
+ const p=S.paso;let h="";
+ if(p===1){h=`<div class="kicker">Paso 1 de 5</div><h1>¿Cuál es tu objetivo?</h1><p class="sub">Adaptamos tu compra a lo que buscas.</p>
+ <div class="grid3">${OBJ.map(o=>`<button class="opt ${S.objetivo===o.id?"sel":""}" onclick="S.objetivo='${o.id}';S.meta=CFG['${o.id}']?CFG['${o.id}'].def:null;render()"><span class="ic">${o.i}</span><span><b>${o.t}</b><span class="d">${o.d}</span></span></button>`).join("")}</div>
+ <div class="nav" style="margin-top:6px"><button class="btn" ${S.objetivo?"":"disabled"} onclick="go('asistente',2)">Continuar</button></div>`}
+ if(p===2){const c=CFG[S.objetivo];
+  if(!c)h=`<div class="kicker">Paso 2 de 5</div><h1>Sin cifras, solo mejor</h1><p class="sub">No te pedimos ningún número: elegiremos productos equilibrados, con más fibra y menos sal y azúcar.</p><div class="nav"><button class="btn" onclick="go('asistente',3)">Continuar</button><button class="link" onclick="go('asistente',1)">‹ Atrás</button></div>`;
+  else h=`<div class="kicker">Paso 2 de 5</div><h1>${c.q}</h1><p class="sub">Una pregunta distinta según tu objetivo.</p>
+  <div style="margin:34px 0 14px"><div class="bignum" id="bn">${S.meta}<small> ${c.u}</small><span>al día</span></div></div>
+  <input class="slider" id="sl" type="range" min="${c.min}" max="${c.max}" step="${c.step||5}" value="${S.meta}" oninput="setMeta(+this.value)">
+  <div class="mm"><span>${c.min} ${c.u}</span><span>${c.max} ${c.u}</span></div>
+  ${c.peso?`<div class="card" style="margin-top:30px;max-width:660px"><h4>¿No lo sabes?</h4><p>Dinos tu peso y lo calculamos: unos 1,6 a 2 g por kilo si entrenas.</p><input type="number" id="peso" placeholder="Mi peso: 65 kg" style="margin-top:16px;max-width:300px" oninput="const v=+this.value;if(v>35&&v<200)setMeta(Math.min(${c.max},Math.max(${c.min},Math.round(v*1.8/5)*5)))"></div>`:""}
+  <div class="nav"><button class="btn" onclick="go('asistente',3)">Continuar</button><button class="link" onclick="go('asistente',1)">‹ Atrás</button></div>`}
+ if(p===3){h=`<div class="kicker">Paso 3 de 5</div><h1>¿Cuántas comidas haces al día?</h1><p class="sub">Así repartimos la compra y calculamos cuántas raciones necesitas.</p>
+ <div class="grid3 meals">${[3,4,5].map(n=>`<button class="opt meal ${S.comidas===n?"sel":""}" onclick="S.comidas=${n};render()"><span class="num">${n}</span><b>${COMIDAS[n][0]}</b><span class="d">${COMIDAS[n][1]}</span></button>`).join("")}</div>
+ <div class="lab" style="margin-top:6px">¿Para cuántos días compras?</div><div class="chips">${DIAS.map(d=>`<button class="chip ${!S.otroDias&&S.dias===d?"sel":""}" onclick="S.dias=${d};S.otroDias=false;render()">${d} días</button>`).join("")}<button class="chip ${S.otroDias?"sel":"dash"}" onclick="S.otroDias=true;S.focus='otrodias';render()">Otro…</button></div>
+ ${S.otroDias?`<input type="number" id="otrodias" min="1" max="30" value="${S.dias}" placeholder="Número de días (1 a 30)" style="margin-top:14px;max-width:260px" oninput="const v=Math.round(+this.value);if(v>=1&&v<=30){S.dias=v;refInfoDias()}">`:""}
+ <div class="card" style="margin-top:22px;max-width:660px"><p id="infodias"></p></div>
+ <div class="nav"><button class="btn" onclick="go('asistente',4)">Continuar</button><button class="link" onclick="go('asistente',2)">‹ Atrás</button></div>`}
+ if(p===4){h=`<div class="kicker">Paso 4 de 5</div><h1>¿Qué quieres excluir?</h1><p class="sub">Filtramos tu compra con lo que nos digas.</p>
+ <div class="lab" style="margin-top:6px">Tipo de dieta</div><div class="chips">${DIETAS.map(d=>`<button class="chip ${S.dieta===d[0]?"sel":""}" onclick="S.dieta=S.dieta==='${d[0]}'?null:'${d[0]}';render()">${d[1]}</button>`).join("")}</div>
+ <div class="lab">Alergias e intolerancias</div><div class="chips">${ALER.map(a=>`<button class="chip ${S.alergias.includes(a[0])?"sel":""}" onclick="tog('${a[0]}')">${a[1]}</button>`).join("")}${S.alergias_otras.map((x,i)=>`<span class="chip sel">${esc(x)}<span class="xchip" onclick="S.alergias_otras.splice(${i},1);render()">×</span></span>`).join("")}<button class="chip dash" onclick="$('otraal').focus()">+ Otro…</button></div>
+ <input type="text" id="otraal" placeholder="Escribe otra alergia o intolerancia y pulsa Enter" style="margin-top:14px" onkeydown="if(event.key==='Enter'&&this.value.trim()){S.alergias_otras.push(this.value.trim());S.focus='otraal';render()}">
  <div class="hint"><b>Filtramos según la información disponible.</b> Si tienes una alergia o intolerancia, comprueba la etiqueta del envase antes de comprar.</div>
  <div class="lab">Alimentos que no te gustan</div>
- <input type="text" id="nog" placeholder="Busca un alimento y pulsa Enter" onkeydown="if(event.key==='Enter'&&this.value.trim()){S.no_gustan.push(this.value.trim());render();$('nog').focus()}">
- <div class="chips" style="margin-top:12px">${S.no_gustan.map((x,i)=>`<span class="chip sel">${esc(x)}<span class="xchip" onclick="S.no_gustan.splice(${i},1);render()">×</span></span>`).join("")}</div>
- <div class="nav"><button class="btn" onclick="calcular()">Ver mi compra</button><button class="back" onclick="ir(3)">‹ Atrás</button></div>`}
- resumen();
-}
+ <input type="text" id="nog" placeholder="Busca un alimento y pulsa Enter" onkeydown="if(event.key==='Enter'&&this.value.trim()){S.no_gustan.push(this.value.trim());S.focus='nog';render()}">
+ <div class="chips" style="margin-top:14px">${S.no_gustan.map((x,i)=>`<span class="chip sel">${esc(cap(x))}<span class="xchip" onclick="S.no_gustan.splice(${i},1);render()">×</span></span>`).join("")}</div>
+ <div class="nav"><button class="btn" onclick="calcular()">Ver mi compra</button><button class="link" onclick="go('asistente',3)">‹ Atrás</button></div>`}
+ return shell(h,`<div class="sumbox" id="resumen">${resumenHtml()}</div>`,false)}
+function setMeta(v){S.meta=v;const c=CFG[S.objetivo];$("bn").innerHTML=v+"<small> "+c.u+"</small><span>al día</span>";$("sl").value=v;refResumen()}
+function refInfoDias(){const e=$("infodias");if(e)e.innerHTML=`Son <b>${S.comidas*S.dias} comidas</b> en ${S.dias} días. Te propondremos producto para cubrirlas todas.`;refResumen()}
 function tog(a){const i=S.alergias.indexOf(a);i<0?S.alergias.push(a):S.alergias.splice(i,1);render()}
+
+/* ---------- compra ---------- */
 async function calcular(){
- S.paso=5;S.max=5;pasosSide();$("panel").innerHTML="";$("main").innerHTML='<div class="load">Preparando tu compra…</div>';
+ S.vista="compra";S.paso=5;S.max=5;S.res=null;$("app").innerHTML=shell('<div style="padding:90px 0;text-align:center;color:var(--mut);font-size:20px">Preparando tu compra…</div>',"");
  try{
   const r=await fetch("/api/compra",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({objetivo:S.objetivo,meta:S.meta,comidas:S.comidas,dias:S.dias,dieta:S.dieta,alergias:S.alergias,alergias_otras:S.alergias_otras,no_gustan:S.no_gustan})});
   if(!r.ok)throw new Error(r.status);
-  S.res=await r.json();S.ult=S.res;S.tengo={};S.edit=null;S.max=5;S.marcados={};S.lista=false;vistaCompra();
- }catch(e){$("main").innerHTML=`<h1>Algo no ha ido bien</h1><p class="sub">No hemos podido preparar la compra. Revisa tus respuestas e inténtalo de nuevo.</p><div class="nav"><button class="btn" onclick="ir(4)">Volver</button></div>`}
+  S.res=await r.json();S.ult=S.res;S.tengo={};S.edit=null;S.marcados={};render(true);
+ }catch(e){$("app").innerHTML=shell(`<h1>Algo no ha ido bien</h1><p class="sub">No hemos podido preparar la compra. Revisa tus respuestas e inténtalo de nuevo.</p><div class="nav"><button class="btn" onclick="go('asistente',4)">Volver</button></div>`,"")}
 }
-const protGoal=()=>["alta_proteina","ganar_musculo"].includes(S.objetivo);
 const tengoDe=p=>S.tengo[p.id]||0;
 const envNec=p=>p.raciones>0?Math.min(p.envases,Math.ceil(Math.max(0,p.raciones-tengoDe(p))/p.racs_envase)):(tengoDe(p)?0:p.envases);
 const precioNec=p=>Math.round(envNec(p)*p.precio_envase*100)/100;
 const todosP=()=>S.res.grupos.flatMap(g=>g.productos);
 const totalNec=()=>todosP().reduce((a,p)=>a+precioNec(p),0);
-function setTengo(id,v){const p=todosP().find(x=>x.id===id);const m=p.raciones>0?p.raciones:1;S.tengo[id]=Math.max(0,Math.min(m,v));vistaCompra()}
+function setTengo(id,v){const p=todosP().find(x=>x.id===id);const m=p.raciones>0?p.raciones:1;S.tengo[id]=Math.max(0,Math.min(m,v));render()}
 function editor(p){
- if(S.edit!==p.id)return `<button class="chip dash" style="padding:4px 12px;font-size:13px;margin-top:6px" onclick="event.stopPropagation();S.edit=${p.id};vistaCompra()">${tengoDe(p)?"Cambiar lo que tengo":"Ya tengo en casa"}</button>`;
+ if(S.edit!==p.id)return `<button class="link mut" onclick="event.stopPropagation();S.edit=${p.id};render()">${tengoDe(p)?"Cambiar lo que tengo":"Ya tengo en casa"}</button>`;
  const t=tengoDe(p);
- if(p.raciones<=0)return `<div class="tengo" onclick="event.stopPropagation()"><label><input type="checkbox" ${t?"checked":""} onchange="setTengo(${p.id},this.checked?1:0)"> Ya lo tengo</label><button class="chip" style="padding:4px 12px;font-size:13px" onclick="S.edit=null;vistaCompra()">Listo</button></div>`;
- return `<div class="tengo" onclick="event.stopPropagation()">Tengo <button class="chip" onclick="setTengo(${p.id},${t-1})">−</button><b>${t}</b><button class="chip" onclick="setTengo(${p.id},${t+1})">+</button> de ${p.raciones} raciones <button class="chip" style="padding:4px 12px;font-size:13px" onclick="setTengo(${p.id},${p.raciones})">Tengo todo</button><button class="chip" style="padding:4px 12px;font-size:13px" onclick="S.edit=null;vistaCompra()">Listo</button></div>`}
-function titular(){
- const r=S.res;
- if(protGoal())return `Cubre el ${r.cobertura} % de tu proteína`;
- return `Tu compra para ${S.dias} días`;
-}
+ if(p.raciones<=0)return `<div class="tengo"><label><input type="checkbox" ${t?"checked":""} onchange="setTengo(${p.id},this.checked?1:0)"> Ya lo tengo</label><button class="chip" onclick="S.edit=null;render()">Listo</button></div>`;
+ return `<div class="tengo">Tengo <button class="chip" onclick="setTengo(${p.id},${t-1})">−</button><b>${t}</b><button class="chip" onclick="setTengo(${p.id},${t+1})">+</button> de ${p.raciones} raciones <button class="chip" onclick="setTengo(${p.id},${p.raciones})">Tengo todo</button><button class="chip" onclick="S.edit=null;render()">Listo</button></div>`}
 function fila(p){
  const en=envNec(p),tn=tengoDe(p);
- return `<div class="prod2"><div class="prod" style="border:0;padding-bottom:0" onclick="ficha(${p.id})"><div style="${en===0?"opacity:.55":""}"><div class="pn">${esc(p.nombre)}${en>1?" × "+en:""}</div><div class="pr">${p.raciones>0?p.raciones+" raciones · "+esc(p.racion_texto):"1 envase para toda la compra"}</div>${en===0?`<span class="tag v">Ya lo tienes en casa</span>`:(tn>0&&p.raciones>0?`<span class="tag v">Tienes ${tn} ${tn===1?"ración":"raciones"} en casa</span>`:"")}${p.consejo?`<span class="tag c">${esc(p.consejo)}</span>`:""}${p.proteina_estimada?`<span class="tag e">Proteína estimada</span>`:""}</div><div class="price">${en===0?"0,00 €":eur(precioNec(p))}</div></div><div style="padding-bottom:12px">${editor(p)}</div></div>`}
-function vistaCompra(){
- const r=S.res;
- if(S.lista)return vistaLista();
- $("main").innerHTML=`<div class="kicker">Tu compra · ${S.dias} días · ${S.comidas*S.dias} comidas</div><h1>${titular()}</h1>
- <p class="sub">Filtros: ${esc(filtrosTxt())}. Compra una vez y cocina varias. Si ya tienes algo en casa, márcalo y te lo descontamos.</p>
- ${r.avisos.map(a=>`<div class="aviso">${esc(a)}</div>`).join("")}
- ${r.grupos.map(g=>`<div class="grp">${esc(g.nombre)}</div>${g.productos.map(fila).join("")}`).join("")}
- <div class="nav"><button class="btn" onclick="S.lista=true;S.edit=null;vistaCompra()">Lista para el súper</button><button class="btn sec" onclick="window.print()">Imprimir</button><button class="back" onclick="ir(4)">Cambiar respuestas</button></div>
- <div class="hint noprint" style="margin-top:22px"><b>¿Compras así cada semana?</b> Guarda tus respuestas como perfil y no tendrás que repetirlas.<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><input type="text" id="nomperf" placeholder="Nombre del perfil (por ejemplo, Aroa)" style="max-width:260px"><button class="btn" style="padding:10px 18px;font-size:15px" onclick="guardarPerf()">Guardar perfil</button></div><div id="msgperf" style="margin-top:6px"></div></div>
- <p class="sub" style="margin-top:22px;font-size:13px">Propuesta calculada con reglas sobre datos de Mercadona y Open Food Facts. Comprueba siempre la etiqueta del envase.</p>`;
- $("panel").innerHTML=panelHtml();
-}
-function panelHtml(){
+ return `<div class="prod2"><div class="prod" onclick="S.ficha=${p.id};S.vista='ficha';render(true)"><div style="${en===0?"opacity:.55":""}"><div class="pn">${esc(p.nombre)}${en>1?" × "+en:""}</div><div class="pr">${p.raciones>0?p.raciones+" raciones":"1 envase para toda la compra"}</div>${en===0?`<span class="tag v">Ya lo tienes en casa</span>`:(tn>0&&p.raciones>0?`<span class="tag v">Tienes ${tn} ${tn===1?"ración":"raciones"} en casa</span>`:"")}${p.consejo?`<span class="tag c">${esc(p.consejo)}</span>`:""}${p.proteina_estimada?`<span class="tag e">Proteína estimada</span>`:""}</div><div class="price">${en===0?"0,00 €":eur(precioNec(p))}</div></div>${editor(p)}</div>`}
+function panelTotal(){
  const r=S.res,ap=r.hay_estimados?"≈ ":"",tot=totalNec(),ahorro=r.total-tot;
  return `<div class="sumbox"><h3>Total de la compra</h3><div class="total">${eur(tot)}</div>
  ${ahorro>0.005?`<div class="row"><span>Ya tienes en casa</span><b>−${eur(ahorro)}</b></div>`:""}
- <div class="row"><span>Proteína (plan)</span><b>${ap}${num(r.prot_total)} g</b></div>
+ <div class="row"><span>Proteína semanal</span><b>${ap}${num(r.prot_total)} g</b></div>
  ${protGoal()?`<div class="row"><span>Tu meta</span><b>${num(r.prot_meta)} g</b></div>`:`<div class="row"><span>Calorías al día</span><b>${ap}${num(r.kcal_dia)} kcal</b></div>`}
- <div class="row"><span>Raciones</span><b>${r.raciones}</b></div><div class="row"><span>Productos a comprar</span><b>${todosP().filter(p=>envNec(p)>0).length}</b></div></div>
- ${r.hay_estimados?`<p class="sub" style="font-size:13px;margin-top:12px">«≈» porque hay productos con proteína estimada.</p>`:""}`;
-}
-function panelRes(){$("panel").innerHTML=panelHtml()}
-function vistaLista(){
+ <div class="row"><span>Raciones</span><b>${r.raciones}</b></div><div class="row"><span>Productos a comprar</span><b>${todosP().filter(p=>envNec(p)>0).length}</b></div></div>`}
+function titular(){
+ const r=S.res;
+ if(protGoal())return `Tu compra cubre el ${r.cobertura} % de tu proteína`;
+ if(["deficit","baja_grasa","mantener"].includes(S.objetivo))return `Tu compra da unas ${num(r.kcal_dia)} kcal al día`;
+ return `Tu compra para ${S.dias} días`}
+function vCompra(){
+ if(S.lista)return vLista();
+ const r=S.res;
+ const tip=todosP().filter(p=>p.consejo_txt&&p.raciones>=4)[0];
+ const h=`<div class="kicker">Tu compra · ${S.dias} días · ${S.comidas*S.dias} comidas</div><h1>${titular()}</h1>
+ <p class="sub">Filtros aplicados: ${esc(filtrosTxt())}. Compra una vez y cocina varias. Si ya tienes algo en casa, márcalo y te lo descontamos.</p>
+ ${r.avisos.map(a=>`<div class="aviso">${esc(a)}</div>`).join("")}
+ <div class="g2">${r.grupos.map(g=>`<div class="g"><div class="grp">${esc(g.nombre)}</div>${g.productos.map(fila).join("")}</div>`).join("")}</div>
+ ${tip?`<div class="tip"><b>Un truco para la semana</b><span>${esc(tip.categoria)}: ${esc(tip.consejo_txt.charAt(0).toLowerCase()+tip.consejo_txt.slice(1))}. Así repites plato otro día sin volver a cocinar.</span></div>`:""}
+ <div class="nav"><button class="btn" onclick="S.lista=true;S.edit=null;render(true)">Lista para el súper</button><button class="link" onclick="window.print()">Imprimir</button><span style="color:var(--mut)">·</span><button class="link" onclick="go('asistente',4)">Cambiar respuestas</button></div>
+ <div class="card noprint" style="margin-top:26px;max-width:620px"><h4>¿Compras así cada semana?</h4><p style="font-size:16px">Guarda tus respuestas como perfil y no tendrás que repetirlas.</p><div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><input type="text" id="nomperf" placeholder="Nombre del perfil" style="max-width:300px"><button class="btn" style="padding:13px 24px;font-size:17px;border-radius:999px" onclick="guardarPerf()">Guardar perfil</button></div><div id="msgperf" style="margin-top:8px;color:var(--teal);font-size:15px"></div></div>
+ <p class="foot">${r.hay_estimados?"«≈» Proteína estimada: no consta en Open Food Facts y se calcula con la media de su tipo de alimento o con un modelo de Machine Learning. ":""}Propuesta calculada con reglas sobre datos de Mercadona y Open Food Facts. Comprueba siempre la etiqueta del envase.</p>`;
+ return shell(h,panelTotal(),true)}
+function vLista(){
  const r=S.res,todos=todosP(),comprar=todos.filter(p=>envNec(p)>0),en_casa=todos.filter(p=>envNec(p)===0),hechos=comprar.filter(p=>S.marcados[p.id]);
  const llevas=hechos.reduce((a,p)=>a+precioNec(p),0),tot=totalNec();
- $("main").innerHTML=`<div class="kicker">Lista para el súper</div><h1>${hechos.length} de ${comprar.length} en el carro</h1>
+ const body=`<div class="cols"><section><div class="kicker">Lista para el súper · ${hechos.length} de ${comprar.length} comprados</div><h1>En el súper</h1>
  <div class="bar"><i style="width:${comprar.length?hechos.length/comprar.length*100:0}%"></i></div>
- <p class="sub">Llevas ${eur(llevas)} de ${eur(tot)}${tot-llevas>0.005?" · faltan "+eur(tot-llevas):""}</p>
- ${r.grupos.map(g=>{const ps=g.productos.filter(p=>envNec(p)>0);return ps.length?`<div class="grp">${esc(g.nombre)}</div>${ps.map(p=>`<label class="chk ${S.marcados[p.id]?"on":""}"><input type="checkbox" ${S.marcados[p.id]?"checked":""} onchange="S.marcados[${p.id}]=this.checked;vistaLista()"><div style="flex:1"><div class="pn">${esc(p.nombre)}${envNec(p)>1?" × "+envNec(p):""}</div><div class="pr">${p.raciones>0?(tengoDe(p)?"Te faltan "+Math.max(0,p.raciones-tengoDe(p))+(p.raciones-tengoDe(p)===1?" ración":" raciones"):p.raciones+" raciones"):"1 envase"}</div></div><div class="price">${eur(precioNec(p))}</div></label>`).join("")}`:""}).join("")}
- ${en_casa.length?`<div class="grp">Ya lo tienes en casa</div><p class="sub" style="font-size:14px">${en_casa.map(p=>esc(p.nombre)).join(", ")}</p>`:""}
- <div class="nav"><button class="btn sec" onclick="S.lista=false;vistaCompra()">‹ Volver a la compra</button><button class="btn" onclick="window.print()">Imprimir lista</button></div>`;
- $("panel").innerHTML=panelHtml();
-}
-function ficha(id){
- const p=S.res.grupos.flatMap(g=>g.productos).find(x=>x.id===id);
+ <div class="g2">${r.grupos.map(g=>{const ps=g.productos.filter(p=>envNec(p)>0);return ps.length?`<div class="g"><div class="grp">${esc(g.nombre)}</div>${ps.map(p=>`<label class="chk ${S.marcados[p.id]?"on":""}"><input type="checkbox" ${S.marcados[p.id]?"checked":""} onchange="S.marcados[${p.id}]=this.checked;render()"><span class="box">${S.marcados[p.id]?"✓":""}</span><div style="flex:1"><div class="pn">${esc(p.nombre)}${envNec(p)>1?" × "+envNec(p):""}</div><div class="pr">${p.raciones>0?(tengoDe(p)?"Te faltan "+Math.max(0,p.raciones-tengoDe(p))+(p.raciones-tengoDe(p)===1?" ración":" raciones"):p.raciones+" raciones"):"1 envase"}</div></div><div class="price">${eur(precioNec(p))}</div></label>`).join("")}</div>`:""}).join("")}</div>
+ ${en_casa.length?`<div class="grp" style="margin-top:14px">Ya lo tienes en casa</div><p class="sub" style="font-size:16px">${en_casa.map(p=>esc(p.nombre)).join(", ")}</p>`:""}</section>
+ <aside class="panel show"><div class="sumbox"><h3>Total de la compra</h3><div class="total">${eur(tot)}</div><div class="row"><span>Llevas</span><b>${eur(llevas)}</b></div><div class="row"><span>Te falta por comprar</span><b>${eur(Math.max(0,tot-llevas))}</b></div><div class="row"><span>Productos</span><b>${hechos.length} de ${comprar.length}</b></div></div></aside></div>`;
+ return topFrame(`<button onclick="window.print()">Imprimir</button><button onclick="S.lista=false;render(true)">‹ Volver a mi compra</button>`,body)}
+
+/* ---------- ficha ---------- */
+function vFicha(){
+ const p=todosP().find(x=>x.id===S.ficha);
+ const d=n=>n==null?n:n.toLocaleString("es-ES");
  const al=p.alergenos.map(a=>NOMBRE_AL[a]||a);
- $("modal").innerHTML=`<div class="modal" onclick="if(event.target===this)$('modal').innerHTML=''"><div class="mbox"><button class="cross" onclick="$('modal').innerHTML=''">×</button><h2>${esc(p.nombre)}</h2>
- <p class="sub" style="margin:0 0 14px">${esc(p.categoria)} · envase de ${p.peso_kg} kg · ${eur(p.precio_envase)}</p>
- <div class="row"><span>Raciones</span><b>${p.raciones} (${esc(p.racion_texto)})</b></div>
- <div class="row"><span>Proteína por ración</span><b>${p.proteina_estimada?"≈ ":""}${p.prot_racion} g</b></div>
- <div class="row"><span>Proteína por 100 g</span><b>${p.proteina_estimada?"≈ ":""}${p.prot_100g??"sin dato"} g</b></div>
- <div class="row"><span>Calorías por 100 g</span><b>${p.kcal_100g??"sin dato"}</b></div>
- <div class="row"><span>Grasa por 100 g</span><b>${p.grasa_100g??"sin dato"} g</b></div>
- <div class="row"><span>Origen del dato</span><b>${esc(p.origen)}</b></div>
- ${p.proteina_estimada?`<div class="hint" style="background:var(--org-bg);color:#6b3500">Este producto no tiene ficha nutricional propia. Usamos el valor medio de su tipo de alimento en tablas de composición, así que puede variar un poco de la etiqueta.</div>`:""}
- ${al.length?`<p class="sub" style="font-size:14px;margin-top:12px">Contiene: ${esc(al.join(", "))}.</p>`:""}
- <p class="sub" style="font-size:13px;margin:10px 0 0">Comprueba siempre la etiqueta del envase.</p></div></div>`;
+ let card="";
+ if(p.proteina_estimada){
+  let barra="",expl="";
+  if(p.metodo==="modelo"&&p.prot_rango){const mx=Math.max(30,Math.ceil(p.prot_rango[1]*1.5/5)*5),l=p.prot_rango[0]/mx*100,w=(p.prot_rango[1]-p.prot_rango[0])/mx*100;
+   barra=`<div class="scale"><i style="left:${l}%;width:${w}%"></i></div><div class="scl"><span>0</span><span>lo normal: ${d(p.prot_rango[0])} a ${d(p.prot_rango[1])} g</span><span>${mx}</span></div>`;
+   expl="Dato estimado. Este producto no tiene la proteína en Open Food Facts, así que la ha estimado un modelo de Machine Learning. No tenemos sus calorías, por eso solo lo usamos cuando tu objetivo es de proteína."}
+  else expl="Dato estimado. Este producto no tiene ficha nutricional propia, así que usamos el valor medio de su tipo de alimento en tablas de composición. Puede variar un poco de la etiqueta.";
+  card=`<div class="est"><span class="tg">Proteína estimada</span><div class="big"><span>Proteína por 100 g</span><em>≈ ${d(p.prot_100g)??"?"} g</em></div>${barra}<p style="margin:18px 0 0;font-size:17px;line-height:1.5;color:#3d2f20">${expl}</p></div>`}
+ else card=`<div class="card"><div class="big ok" style="margin-top:0"><span>Proteína por 100 g</span><em>${p.prot_100g!=null?d(p.prot_100g)+" g":"sin dato"}</em></div><p style="font-size:17px">Dato de la etiqueta, según Open Food Facts.</p></div>`;
+ const body=`<div class="cols"><section><div class="kicker">${esc(p.macro)}</div><h1>${esc(p.nombre)}</h1><p class="sub" style="margin-bottom:0">${eur(p.precio_envase)} · envase de ${d(p.peso_kg)} kg · Apto con tus exclusiones</p>
+ <div class="tiles"><div class="tile sel"><b>${p.raciones||"—"}</b><span>raciones</span></div><div class="tile"><b>${p.racion_g} g</b><span>por ración</span></div><div class="tile"><b>${p.proteina_estimada?"≈":""}${d(p.prot_racion)} g</b><span>proteína por ración</span></div></div>
+ ${p.consejo_txt?`<div class="lab">Cómo aprovecharlo</div><div class="card"><p style="color:var(--ink)">${esc(p.consejo_txt)}. ${p.racion_texto?"Una ración: "+esc(p.racion_texto)+".":""}</p></div>`:`<div class="lab">Una ración</div><div class="card"><p style="color:var(--ink)">${esc(p.racion_texto)}</p></div>`}
+ ${al.length?`<p class="sub" style="font-size:16px;margin-top:18px">Contiene: ${esc(al.join(", "))}. Comprueba siempre la etiqueta del envase.</p>`:`<p class="sub" style="font-size:16px;margin-top:18px">Comprueba siempre la etiqueta del envase.</p>`}
+ <div class="nav"><button class="btn" onclick="volverCompra()">Volver a mi compra</button></div></section>
+ <aside class="panel show">${card}<div class="sumbox" style="margin-top:16px"><div class="row"><span>Calorías por 100 g</span><b>${p.kcal_100g!=null?p.kcal_100g+" kcal":"sin dato"}</b></div><div class="row"><span>Grasa por 100 g</span><b>${p.grasa_100g!=null?d(p.grasa_100g)+" g":"sin dato"}</b></div><div class="row" style="flex-direction:column;gap:2px"><span>Origen del dato</span><b style="white-space:normal;text-align:left">${esc(p.origen)}</b></div></div></aside></div>`;
+ return topFrame(`<button onclick="volverCompra()">‹ Volver a mi compra</button>`,body)}
+
+/* ---------- pintar ---------- */
+function render(arriba){
+ const v=S.vista;
+ $("app").innerHTML=v==="bienvenida"?vBienvenida():v==="perfiles"?vPerfiles():v==="asistente"?vAsistente():v==="compra"?vCompra():vFicha();
+ if(v==="asistente"&&S.paso===3)refInfoDias();
+ if(S.focus&&$(S.focus)){$(S.focus).focus();}S.focus=null;
+ if(arriba)window.scrollTo(0,0);
 }
 render();
 </script>

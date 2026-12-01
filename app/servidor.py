@@ -82,7 +82,16 @@ def cargar():
     p["prot_eur"] = p["prot_racion"] / p["precio_racion"]
     for c in ["alergenos", "trazas", "tipo_referencia", "consejo"]:
         p[c] = p[c].fillna("")
+    for c in ["proteina_rango_bajo", "proteina_rango_alto"]:
+        if c not in p:
+            p[c] = np.nan
+    # solo se considera que hay información de ingredientes si está marcado expresamente
+    p["info_ingredientes"] = p["info_ingredientes"].astype(str).str.lower().isin(["true", "si", "sí", "1", "1.0"])
     p["buscable"] = (p["nombre"].map(sin_tildes) + " " + p["categoria"].map(sin_tildes))
+    # ingredientes de aliño: no se proponen como alimento base de la compra
+    aliños = (r"\b(limon|limones|lima|limas|ajo|ajos|jengibre|guindilla|guindillas|perejil|albahaca|"
+              r"cilantro|hierbabuena|menta|laurel|romero|tomillo|oregano|cebollino)\b")
+    p = p[~p["nombre"].map(sin_tildes).str.lower().str.contains(aliños, regex=True)]
     return p.reset_index(drop=True)
 
 
@@ -93,6 +102,10 @@ PRODUCTOS = cargar()
 
 def filtrar(datos):
     p = PRODUCTOS
+    # los productos con proteína estimada por el modelo no tienen calorías:
+    # solo se usan cuando el objetivo se mide en proteína
+    if datos.get("objetivo") not in ("alta_proteina", "ganar_musculo"):
+        p = p[p["fuente_nutricional"] != "estimacion_modelo"]
     dieta = datos.get("dieta")
     if dieta == "vegano":
         p = p[p["apto_vegano"] == "si"]
@@ -212,6 +225,11 @@ def construir(datos):
             for c, r in repartir(cache_cats[g], total, k[g]):
                 anadir(c, r)
         aceite = df[df["categoria_id"] == 112]
+        # la categoría mezcla aceites, vinagres y sal: solo se propone aceite
+        nombres = aceite["nombre"].map(sin_tildes).str.lower()
+        solo_aceite = aceite[nombres.str.contains("aceite", regex=False)
+                             & ~nombres.str.contains("vinagre|spray", regex=True)]
+        aceite = solo_aceite
         if not aceite.empty and dias >= 3:
             a = aceite.assign(score=puntuar(aceite, objetivo)).sort_values("score", ascending=False).iloc[0]
             items.setdefault(int(a["product_id"]), {"fila": a, "plan": 0})["plan"] += 2 * dias
@@ -262,7 +280,8 @@ def construir(datos):
 def fmt_producto(it, dias):
     f, env = it["fila"], it["envases"]
     racs = int(it["plan"])
-    estimada = f["fuente_nutricional"] == "valor_referencia"
+    modelo = f["fuente_nutricional"] == "estimacion_modelo"
+    estimada = modelo or f["fuente_nutricional"] == "valor_referencia"
     consejo = ""
     if str(f["congelable"]) == "si" and racs >= 4 and dias >= 4:
         consejo = f["consejo"] or "Se puede congelar"
@@ -280,7 +299,12 @@ def fmt_producto(it, dias):
         "kcal_100g": None if pd.isna(f["kcal_100g"]) else round(float(f["kcal_100g"])),
         "grasa_100g": None if pd.isna(f["grasa_100g"]) else round(float(f["grasa_100g"]), 1),
         "prot_racion": round(float(f["prot_racion"]), 1), "racs_envase": int(f["racs_envase"]),
-        "origen": "valor de referencia (%s)" % f["tipo_referencia"] if estimada else "Open Food Facts",
+        "racion_g": int(f["racion_g"]), "consejo_txt": str(f["consejo"] or ""),
+        "metodo": "modelo" if modelo else ("referencia" if estimada else "etiqueta"),
+        "prot_rango": [round(float(f["proteina_rango_bajo"]), 1), round(float(f["proteina_rango_alto"]), 1)]
+        if modelo and not pd.isna(f["proteina_rango_bajo"]) else None,
+        "origen": ("estimación de un modelo de Machine Learning" if modelo else
+                   "valor de referencia (%s)" % f["tipo_referencia"]) if estimada else "Open Food Facts",
         "alergenos": [a for a in str(f["alergenos"]).split("|") if a],
     }
 
